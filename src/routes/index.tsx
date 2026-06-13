@@ -260,44 +260,60 @@ function Archive() {
           </div>
         </div>
 
-        {/* Index strip — library card header */}
-        <div className="mt-14 hidden md:grid grid-cols-12 gap-4 border-y border-[var(--rule)] py-3 font-label text-foreground/50">
-          <span className="col-span-1">Call №</span>
-          <span className="col-span-5">Title</span>
-          <span className="col-span-3">Category</span>
-          <span className="col-span-2">Format</span>
-          <span className="col-span-1 text-right">Open</span>
-        </div>
-
-        <div className="mt-6 divide-y divide-[var(--rule)]">
+        {/* Plate grid — every deck cataloged */}
+        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {archive.map((p) => (
             <a
               key={p.title}
               href={p.href}
               target="_blank"
               rel="noreferrer"
-              className="group relative grid grid-cols-12 items-center gap-4 py-5 md:py-6 transition-colors hover:bg-card"
+              className="group relative flex flex-col overflow-hidden rounded-sm border border-[var(--rule)] bg-card shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
             >
-              <span
-                aria-hidden
-                className="absolute left-0 top-0 h-full w-0.5 origin-top scale-y-0 transition-transform duration-300 group-hover:scale-y-100"
-                style={{ background: p.accent }}
-              />
-              <span className="col-span-2 md:col-span-1 font-label text-foreground/60">A.{p.number}</span>
-              <div className="col-span-10 md:col-span-5 flex items-center gap-3">
-                <span
-                  className="hidden md:inline-block h-2 w-2 rounded-full"
-                  style={{ background: p.accent }}
+              <div className="relative aspect-[4/5] overflow-hidden">
+                {p.cover && (
+                  <img
+                    src={p.cover}
+                    alt={p.title}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover grayscale-[35%] transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                  />
+                )}
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background: `linear-gradient(180deg, color-mix(in oklab, ${p.accent} 30%, transparent) 0%, transparent 40%, rgba(0,0,0,0.7) 100%)`,
+                  }}
                 />
-                <h3 className="font-serif text-2xl md:text-4xl leading-none transition-transform group-hover:translate-x-2">
-                  {p.title}
-                </h3>
+
+                {/* Library card header */}
+                <div className="absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-4 font-label text-background">
+                  <span className="rounded-full bg-background/15 px-2 py-1 backdrop-blur-md">A.{p.number}</span>
+                  <span className="rounded-full border border-background/30 px-2 py-1 backdrop-blur-md">{p.format}</span>
+                </div>
+
+                {/* Foot */}
+                <div className="absolute inset-x-0 bottom-0 px-4 pb-4 text-background">
+                  <div className="mb-2 inline-block h-1.5 w-8" style={{ background: p.accent }} />
+                  <h3 className="font-serif text-3xl leading-[0.95] tracking-tight">{p.title}</h3>
+                  <p className="mt-1 font-label text-background/80">{p.category}</p>
+                </div>
               </div>
-              <span className="col-span-7 md:col-span-3 font-label text-foreground/70">{p.category}</span>
-              <span className="col-span-5 md:col-span-2 font-label text-foreground/55">{p.format}</span>
-              <span className="col-span-12 md:col-span-1 text-right font-label opacity-60 group-hover:opacity-100">
-                Open →
-              </span>
+
+              <div className="flex items-center justify-between gap-3 border-t border-[var(--rule)] bg-card p-4 font-label">
+                <span className="flex items-center gap-2 text-foreground/65">
+                  <span className="inline-block h-2 w-2 rounded-full" style={{ background: p.accent }} />
+                  {p.year}
+                </span>
+                <span className="text-foreground/60 transition-colors group-hover:text-foreground">
+                  Open deck →
+                </span>
+              </div>
+
+              {/* Hover blurb overlay */}
+              <div className="pointer-events-none absolute inset-x-3 bottom-20 translate-y-2 rounded-sm border border-background/30 bg-foreground/90 p-3 text-xs text-background opacity-0 backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                {p.blurb}
+              </div>
             </a>
           ))}
         </div>

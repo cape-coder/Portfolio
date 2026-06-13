@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { useTheme } from "@/lib/theme";
 import {
   featuredWork,
@@ -8,6 +9,7 @@ import {
   brands,
   HERO_IMAGE,
 } from "@/lib/work-data";
+import type { Brand } from "@/lib/work-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({

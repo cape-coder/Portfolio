@@ -504,33 +504,66 @@ function ContentLibrary() {
 /* ------------------------------------------------------------------ */
 
 function BrandUniverse() {
-  const rows = [brands.slice(0, 8), brands.slice(8, 15), brands.slice(15)];
   return (
-    <section className="border-b border-[var(--rule)]" style={{ background: "color-mix(in oklab, var(--accent-orange) 5%, var(--background))" }}>
-      <div className="mx-auto max-w-[1500px] px-6 pt-20 md:px-10 md:pt-32">
-        <SectionLabel index="VI" title="The Brand Universe" accent="var(--accent-orange)" />
-        <h2 className="mt-8 font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">
-          Twenty-two rooms.
-          <span className="italic text-foreground/60"> One operator.</span>
-        </h2>
-      </div>
+    <section className="border-b border-[var(--rule)]" style={{ background: "color-mix(in oklab, var(--accent-orange) 4%, var(--background))" }}>
+      <div className="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">
+        <SectionLabel index="VI" title="The Wall of Fame" accent="var(--accent-orange)" />
 
-      <div className="mt-16 space-y-2 overflow-hidden pb-20 md:pb-32">
-        {rows.map((row, r) => (
-          <div key={r} className="overflow-hidden border-y border-[var(--rule)] py-6">
+        <div className="mt-8 grid gap-10 md:grid-cols-12 items-end">
+          <h2 className="md:col-span-8 font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">
+            Twenty-two rooms.
+            <span className="italic text-foreground/60"> One operator.</span>
+          </h2>
+          <p className="md:col-span-4 text-foreground/70">
+            A monochrome roll-call of the brands that trusted the system —
+            categories, formats, and the work shipped for each.
+          </p>
+        </div>
+
+        <div className="mt-14 border-t border-l border-[var(--rule)] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+          {brands.map((b, i) => (
             <div
-              className="marquee-track flex w-max items-center gap-16 whitespace-nowrap"
-              style={{ animationDirection: r % 2 ? "reverse" : "normal", animationDuration: `${50 + r * 8}s` }}
+              key={b.name}
+              className="group relative border-r border-b border-[var(--rule)] aspect-[5/3] overflow-hidden bg-card"
             >
-              {[...row, ...row, ...row].map((b, i) => (
-                <span key={`${r}-${i}`} className="flex items-center gap-16 font-serif italic text-5xl md:text-7xl text-foreground/85">
-                  {b}
-                  <span className="text-[var(--accent-orange)] not-italic">✦</span>
+              {/* Wordmark — quiet, monochrome */}
+              <div className="absolute inset-0 flex items-center justify-center p-6 transition-all duration-500 group-hover:opacity-0 group-hover:scale-95">
+                <span className="font-serif text-3xl md:text-4xl text-foreground/80 tracking-tight text-center">
+                  {b.name}
                 </span>
-              ))}
+              </div>
+
+              {/* Plaque number */}
+              <span className="absolute left-4 top-3 font-label text-foreground/35">
+                № {String(i + 1).padStart(2, "0")}
+              </span>
+
+              {/* Hover reveal — credit plaque */}
+              <div
+                className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0"
+                style={{ background: "color-mix(in oklab, var(--accent-orange) 10%, var(--card))" }}
+              >
+                <span className="font-label text-foreground/55">{b.type}</span>
+                <h3 className="mt-2 font-serif text-3xl md:text-4xl leading-tight">
+                  {b.name}
+                </h3>
+                <span className="mt-1 font-label text-foreground/70">{b.category}</span>
+                <span
+                  className="mt-4 inline-block h-0.5 w-10"
+                  style={{ background: "var(--accent-orange)" }}
+                />
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-2 font-label text-foreground/55">
+          <span>{brands.length} brands · 11 categories</span>
+          <span className="hidden md:inline">·</span>
+          <span>Strategy · Editorial · Film · Founder Brand</span>
+          <span className="hidden md:inline">·</span>
+          <span>Selected references available on request</span>
+        </div>
       </div>
     </section>
   );

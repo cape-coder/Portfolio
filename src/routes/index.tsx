@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { useTheme } from "@/lib/theme";
 import {
   featuredWork,
@@ -8,6 +9,7 @@ import {
   brands,
   HERO_IMAGE,
 } from "@/lib/work-data";
+import type { Brand } from "@/lib/work-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -236,13 +238,6 @@ function SelectedWork() {
 /* ------------------------------------------------------------------ */
 
 function Archive() {
-  const groups = archive.reduce<Record<string, typeof archive>>((acc, p) => {
-    const y = p.year ?? "—";
-    (acc[y] ||= []).push(p);
-    return acc;
-  }, {});
-  const years = Object.keys(groups).sort().reverse();
-
   return (
     <section id="archive" className="border-b border-[var(--rule)]" style={{ background: "color-mix(in oklab, var(--accent-purple) 4%, var(--background))" }}>
       <div className="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">
@@ -263,56 +258,44 @@ function Archive() {
         {/* Index strip — library card header */}
         <div className="mt-14 hidden md:grid grid-cols-12 gap-4 border-y border-[var(--rule)] py-3 font-label text-foreground/50">
           <span className="col-span-1">Call №</span>
-          <span className="col-span-4">Title</span>
+          <span className="col-span-5">Title</span>
           <span className="col-span-3">Category</span>
           <span className="col-span-2">Format</span>
-          <span className="col-span-1">Year</span>
           <span className="col-span-1 text-right">Open</span>
         </div>
 
-        {years.map((year) => (
-          <div key={year} className="mt-12">
-            <div className="mb-4 flex items-baseline gap-6">
-              <span className="font-serif text-6xl md:text-7xl italic text-foreground/15 leading-none">{year}</span>
-              <span className="h-px flex-1 bg-[var(--rule)]" />
-              <span className="font-label text-foreground/50">Shelf · {groups[year].length} deck{groups[year].length > 1 ? "s" : ""}</span>
-            </div>
-
-            <div className="divide-y divide-[var(--rule)]">
-              {groups[year].map((p) => (
-                <a
-                  key={p.title}
-                  href={p.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group relative grid grid-cols-12 items-center gap-4 py-5 md:py-6 transition-colors hover:bg-card"
-                >
-                  <span
-                    aria-hidden
-                    className="absolute left-0 top-0 h-full w-0.5 origin-top scale-y-0 transition-transform duration-300 group-hover:scale-y-100"
-                    style={{ background: p.accent }}
-                  />
-                  <span className="col-span-2 md:col-span-1 font-label text-foreground/60">A.{p.number}</span>
-                  <div className="col-span-10 md:col-span-4 flex items-center gap-3">
-                    <span
-                      className="hidden md:inline-block h-2 w-2 rounded-full"
-                      style={{ background: p.accent }}
-                    />
-                    <h3 className="font-serif text-2xl md:text-4xl leading-none transition-transform group-hover:translate-x-2">
-                      {p.title}
-                    </h3>
-                  </div>
-                  <span className="col-span-7 md:col-span-3 font-label text-foreground/70">{p.category}</span>
-                  <span className="col-span-5 md:col-span-2 font-label text-foreground/55">{p.format}</span>
-                  <span className="hidden md:block col-span-1 font-label text-foreground/55">{p.year}</span>
-                  <span className="col-span-12 md:col-span-1 text-right font-label opacity-60 group-hover:opacity-100">
-                    Open →
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        ))}
+        <div className="mt-6 divide-y divide-[var(--rule)]">
+          {archive.map((p) => (
+            <a
+              key={p.title}
+              href={p.href}
+              target="_blank"
+              rel="noreferrer"
+              className="group relative grid grid-cols-12 items-center gap-4 py-5 md:py-6 transition-colors hover:bg-card"
+            >
+              <span
+                aria-hidden
+                className="absolute left-0 top-0 h-full w-0.5 origin-top scale-y-0 transition-transform duration-300 group-hover:scale-y-100"
+                style={{ background: p.accent }}
+              />
+              <span className="col-span-2 md:col-span-1 font-label text-foreground/60">A.{p.number}</span>
+              <div className="col-span-10 md:col-span-5 flex items-center gap-3">
+                <span
+                  className="hidden md:inline-block h-2 w-2 rounded-full"
+                  style={{ background: p.accent }}
+                />
+                <h3 className="font-serif text-2xl md:text-4xl leading-none transition-transform group-hover:translate-x-2">
+                  {p.title}
+                </h3>
+              </div>
+              <span className="col-span-7 md:col-span-3 font-label text-foreground/70">{p.category}</span>
+              <span className="col-span-5 md:col-span-2 font-label text-foreground/55">{p.format}</span>
+              <span className="col-span-12 md:col-span-1 text-right font-label opacity-60 group-hover:opacity-100">
+                Open →
+              </span>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -504,6 +487,57 @@ function ContentLibrary() {
 /* ------------------------------------------------------------------ */
 
 function BrandUniverse() {
+  return _BrandUniverseInner();
+}
+
+function BrandTile({ brand: b, index: i }: { brand: Brand; index: number }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const logoUrl = b.domain ? `https://logo.clearbit.com/${b.domain}` : null;
+  return (
+    <div className="group relative border-r border-b border-[var(--rule)] aspect-[5/3] overflow-hidden bg-card">
+      {/* Subtle accent wash on hover */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{ background: `radial-gradient(120% 80% at 50% 100%, color-mix(in oklab, var(--accent-orange) 18%, transparent), transparent 70%)` }}
+      />
+
+      {/* Logo or wordmark */}
+      <div className="absolute inset-0 flex items-center justify-center p-8 transition-all duration-500 group-hover:opacity-0 group-hover:scale-95">
+        {logoUrl && !imgFailed ? (
+          <img
+            src={logoUrl}
+            alt={`${b.name} logo`}
+            loading="lazy"
+            onError={() => setImgFailed(true)}
+            className="max-h-12 md:max-h-16 max-w-[70%] object-contain grayscale opacity-80 transition-all duration-500 group-hover:opacity-100"
+          />
+        ) : (
+          <span className="font-serif text-3xl md:text-4xl text-foreground/80 tracking-tight text-center">
+            {b.name}
+          </span>
+        )}
+      </div>
+
+      {/* Plaque number */}
+      <span className="absolute left-4 top-3 font-label text-foreground/35">
+        № {String(i + 1).padStart(2, "0")}
+      </span>
+
+      {/* Hover reveal — credit plaque */}
+      <div
+        className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0"
+        style={{ background: "color-mix(in oklab, var(--accent-orange) 10%, var(--card))" }}
+      >
+        <span className="font-label text-foreground/55">{b.type}</span>
+        <h3 className="mt-2 font-serif text-3xl md:text-4xl leading-tight">{b.name}</h3>
+        <span className="mt-1 font-label text-foreground/70">{b.category}</span>
+        <span className="mt-4 inline-block h-0.5 w-10" style={{ background: "var(--accent-orange)" }} />
+      </div>
+    </div>
+  );
+}
+
+function _BrandUniverseInner() {
   return (
     <section className="border-b border-[var(--rule)]" style={{ background: "color-mix(in oklab, var(--accent-orange) 4%, var(--background))" }}>
       <div className="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">
@@ -522,38 +556,7 @@ function BrandUniverse() {
 
         <div className="mt-14 border-t border-l border-[var(--rule)] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
           {brands.map((b, i) => (
-            <div
-              key={b.name}
-              className="group relative border-r border-b border-[var(--rule)] aspect-[5/3] overflow-hidden bg-card"
-            >
-              {/* Wordmark — quiet, monochrome */}
-              <div className="absolute inset-0 flex items-center justify-center p-6 transition-all duration-500 group-hover:opacity-0 group-hover:scale-95">
-                <span className="font-serif text-3xl md:text-4xl text-foreground/80 tracking-tight text-center">
-                  {b.name}
-                </span>
-              </div>
-
-              {/* Plaque number */}
-              <span className="absolute left-4 top-3 font-label text-foreground/35">
-                № {String(i + 1).padStart(2, "0")}
-              </span>
-
-              {/* Hover reveal — credit plaque */}
-              <div
-                className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0"
-                style={{ background: "color-mix(in oklab, var(--accent-orange) 10%, var(--card))" }}
-              >
-                <span className="font-label text-foreground/55">{b.type}</span>
-                <h3 className="mt-2 font-serif text-3xl md:text-4xl leading-tight">
-                  {b.name}
-                </h3>
-                <span className="mt-1 font-label text-foreground/70">{b.category}</span>
-                <span
-                  className="mt-4 inline-block h-0.5 w-10"
-                  style={{ background: "var(--accent-orange)" }}
-                />
-              </div>
-            </div>
+            <BrandTile key={b.name} brand={b} index={i} />
           ))}
         </div>
 

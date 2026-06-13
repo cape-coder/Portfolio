@@ -503,38 +503,7 @@ function BrandUniverse() {
 
         <div className="mt-14 border-t border-l border-[var(--rule)] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
           {brands.map((b, i) => (
-            <div
-              key={b.name}
-              className="group relative border-r border-b border-[var(--rule)] aspect-[5/3] overflow-hidden bg-card"
-            >
-              {/* Wordmark — quiet, monochrome */}
-              <div className="absolute inset-0 flex items-center justify-center p-6 transition-all duration-500 group-hover:opacity-0 group-hover:scale-95">
-                <span className="font-serif text-3xl md:text-4xl text-foreground/80 tracking-tight text-center">
-                  {b.name}
-                </span>
-              </div>
-
-              {/* Plaque number */}
-              <span className="absolute left-4 top-3 font-label text-foreground/35">
-                № {String(i + 1).padStart(2, "0")}
-              </span>
-
-              {/* Hover reveal — credit plaque */}
-              <div
-                className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0"
-                style={{ background: "color-mix(in oklab, var(--accent-orange) 10%, var(--card))" }}
-              >
-                <span className="font-label text-foreground/55">{b.type}</span>
-                <h3 className="mt-2 font-serif text-3xl md:text-4xl leading-tight">
-                  {b.name}
-                </h3>
-                <span className="mt-1 font-label text-foreground/70">{b.category}</span>
-                <span
-                  className="mt-4 inline-block h-0.5 w-10"
-                  style={{ background: "var(--accent-orange)" }}
-                />
-              </div>
-            </div>
+            <BrandTile key={b.name} brand={b} index={i} />
           ))}
         </div>
 

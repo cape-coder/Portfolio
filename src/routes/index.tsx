@@ -750,15 +750,17 @@ function Contact() {
           <div className="rounded-2xl border border-[var(--rule)] bg-card/60 backdrop-blur-xl p-8 md:p-10 shadow-2xl">
             <p className="font-label text-foreground/60">Direct correspondence</p>
 
-            <CopyLine label="Email" value="harsh@example.com" />
-            <CopyLine label="Phone" value="+91 00000 00000" />
+            <CopyLine label="Email" value="harsh200108@gmail.com" />
+            <CopyLine label="Phone" value="+91 8650849271" />
 
             <div className="mt-8 flex flex-wrap gap-3 font-label">
               <a
-                href="#"
+                href="https://docs.google.com/forms/d/e/1FAIpQLSfvxAe8LCspqpUdAhX4bpUIDDxfeClpVVPFgISBub0n7hYDgg/viewform?usp=sharing&ouid=109959568430092577015"
+                target="_blank"
+                rel="noreferrer"
                 className="rounded-full bg-foreground text-background px-5 py-3 hover:opacity-90"
               >
-                Download résumé ↓
+                Start a project ↗
               </a>
               <a
                 href="https://www.linkedin.com"
@@ -770,15 +772,9 @@ function Contact() {
               </a>
             </div>
 
-            <div className="mt-10 grid grid-cols-2 gap-4 font-label text-foreground/60">
-              <div>
-                <p className="text-foreground/40">Based</p>
-                <p className="mt-1 text-foreground">India · Remote-first</p>
-              </div>
-              <div>
-                <p className="text-foreground/40">Bookings</p>
-                <p className="mt-1 text-foreground">Q1 2026 — open</p>
-              </div>
+            <div className="mt-10 font-label text-foreground/60">
+              <p className="text-foreground/40">Based</p>
+              <p className="mt-1 text-foreground">India · Remote-first</p>
             </div>
           </div>
         </div>

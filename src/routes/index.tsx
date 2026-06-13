@@ -192,36 +192,41 @@ function SelectedWork() {
           </p>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featuredWork.map((p) => (
             <a
               key={p.title}
               href={p.href}
               target="_blank"
               rel="noreferrer"
-              className="group relative block aspect-[3/4] overflow-hidden rounded-sm bg-card border border-[var(--rule)]"
+              className="group relative block aspect-[3/4] overflow-hidden rounded-sm bg-card border border-[var(--rule)] shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
             >
+              {p.cover && (
+                <img
+                  src={p.cover}
+                  alt={p.title}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              )}
               <div
-                className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
+                className="absolute inset-0 transition-opacity duration-500"
                 style={{
-                  background: `radial-gradient(120% 80% at 30% 0%, ${p.accent} 0%, transparent 55%), linear-gradient(180deg, var(--card) 40%, color-mix(in oklab, ${p.accent} 22%, var(--card)) 100%)`,
+                  background: `linear-gradient(180deg, color-mix(in oklab, ${p.accent} 30%, transparent) 0%, transparent 35%, rgba(0,0,0,0.78) 100%)`,
                 }}
               />
-              <div className="relative flex h-full flex-col justify-between p-6">
-                <div className="flex items-start justify-between font-label text-foreground/70">
-                  <span>{p.number}</span>
-                  <span>{p.category}</span>
+              <div className="relative flex h-full flex-col justify-between p-6 text-background">
+                <div className="flex items-start justify-between font-label">
+                  <span className="rounded-full bg-background/15 px-2 py-1 backdrop-blur-md">{p.number}</span>
+                  <span className="rounded-full border border-background/30 px-2 py-1 backdrop-blur-md">{p.category}</span>
                 </div>
                 <div>
-                  <div
-                    className="mb-4 inline-block h-2 w-10"
-                    style={{ background: p.accent }}
-                  />
+                  <div className="mb-4 inline-block h-2 w-10" style={{ background: p.accent }} />
                   <h3 className="font-serif text-4xl md:text-5xl leading-none">{p.title}</h3>
-                  <p className="mt-3 max-w-xs text-sm text-foreground/75">{p.blurb}</p>
-                  <div className="mt-6 font-label flex items-center gap-2 opacity-70 group-hover:opacity-100">
+                  <p className="mt-3 max-w-xs text-sm text-background/85">{p.blurb}</p>
+                  <div className="mt-6 font-label flex items-center gap-2 opacity-90">
                     Open the case
-                    <span className="transition-transform group-hover:translate-x-1">→</span>
+                    <span className="transition-transform group-hover:translate-x-1" style={{ color: p.accent }}>→</span>
                   </div>
                 </div>
               </div>

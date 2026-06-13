@@ -344,31 +344,51 @@ function AIVideos() {
           assembled with AI as a co-director.
         </p>
 
-        <div className="mt-16 grid gap-px bg-background/10 md:grid-cols-2 lg:grid-cols-3 border border-background/10">
+        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {aiVideos.map((v, i) => (
             <a
               key={v.title}
               href={v.href}
               target="_blank"
               rel="noreferrer"
-              className="group relative block bg-foreground p-8 transition-colors hover:bg-background/5"
-              style={{ minHeight: "260px" }}
+              className="group relative flex flex-col overflow-hidden rounded-sm border border-background/15 bg-background/[0.03] transition-all duration-500 hover:-translate-y-1 hover:border-[var(--accent-yellow)]/60"
             >
-              <div className="flex items-start justify-between font-label text-background/60">
-                <span>Reel {String(i + 1).padStart(2, "0")}</span>
-                <span>{v.meta}</span>
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <img
+                  src={v.cover}
+                  alt={v.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 mix-blend-multiply opacity-60 transition-opacity duration-500 group-hover:opacity-30"
+                  style={{ background: `linear-gradient(180deg, transparent 30%, ${v.accent ?? "var(--accent-yellow)"} 130%)` }}
+                />
+                <div className="absolute left-4 top-4 flex items-center gap-2 font-label text-background">
+                  <span className="rounded-full bg-background/15 px-2 py-1 backdrop-blur-md">Reel {String(i + 1).padStart(2, "0")}</span>
+                </div>
+                <div className="absolute right-4 top-4 font-label text-background/90">
+                  <span className="rounded-full border border-background/25 px-2 py-1 backdrop-blur-md">{v.meta}</span>
+                </div>
+                <div className="absolute left-4 bottom-4 right-4 flex items-end justify-between">
+                  <span
+                    className="rounded-sm px-3 py-1 font-label text-foreground"
+                    style={{ background: v.accent ?? "var(--accent-yellow)" }}
+                  >
+                    {v.brand}
+                  </span>
+                </div>
               </div>
-              <h3 className="mt-16 font-serif text-3xl md:text-4xl leading-tight">
-                {v.title}
-              </h3>
-              <div className="mt-6 flex items-center gap-2 font-label opacity-70 group-hover:opacity-100">
-                Open folder
-                <span className="transition-transform group-hover:translate-x-1">→</span>
+              <div className="flex flex-1 flex-col gap-3 p-6">
+                <h3 className="font-serif text-3xl md:text-4xl leading-tight">{v.title}</h3>
+                <p className="text-sm text-background/65 leading-relaxed">{v.description}</p>
+                <div className="mt-auto flex items-center justify-between pt-4 font-label text-background/70">
+                  <span>Open the reel</span>
+                  <span className="transition-transform group-hover:translate-x-1" style={{ color: v.accent ?? "var(--accent-yellow)" }}>
+                    →
+                  </span>
+                </div>
               </div>
-              <span
-                className="absolute bottom-0 left-0 h-px w-0 transition-all duration-500 group-hover:w-full"
-                style={{ background: "var(--accent-yellow)" }}
-              />
             </a>
           ))}
         </div>

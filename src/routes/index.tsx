@@ -487,6 +487,57 @@ function ContentLibrary() {
 /* ------------------------------------------------------------------ */
 
 function BrandUniverse() {
+  return _BrandUniverseInner();
+}
+
+function BrandTile({ brand: b, index: i }: { brand: Brand; index: number }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const logoUrl = b.domain ? `https://logo.clearbit.com/${b.domain}` : null;
+  return (
+    <div className="group relative border-r border-b border-[var(--rule)] aspect-[5/3] overflow-hidden bg-card">
+      {/* Subtle accent wash on hover */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{ background: `radial-gradient(120% 80% at 50% 100%, color-mix(in oklab, var(--accent-orange) 18%, transparent), transparent 70%)` }}
+      />
+
+      {/* Logo or wordmark */}
+      <div className="absolute inset-0 flex items-center justify-center p-8 transition-all duration-500 group-hover:opacity-0 group-hover:scale-95">
+        {logoUrl && !imgFailed ? (
+          <img
+            src={logoUrl}
+            alt={`${b.name} logo`}
+            loading="lazy"
+            onError={() => setImgFailed(true)}
+            className="max-h-12 md:max-h-16 max-w-[70%] object-contain grayscale opacity-80 transition-all duration-500 group-hover:opacity-100"
+          />
+        ) : (
+          <span className="font-serif text-3xl md:text-4xl text-foreground/80 tracking-tight text-center">
+            {b.name}
+          </span>
+        )}
+      </div>
+
+      {/* Plaque number */}
+      <span className="absolute left-4 top-3 font-label text-foreground/35">
+        № {String(i + 1).padStart(2, "0")}
+      </span>
+
+      {/* Hover reveal — credit plaque */}
+      <div
+        className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0"
+        style={{ background: "color-mix(in oklab, var(--accent-orange) 10%, var(--card))" }}
+      >
+        <span className="font-label text-foreground/55">{b.type}</span>
+        <h3 className="mt-2 font-serif text-3xl md:text-4xl leading-tight">{b.name}</h3>
+        <span className="mt-1 font-label text-foreground/70">{b.category}</span>
+        <span className="mt-4 inline-block h-0.5 w-10" style={{ background: "var(--accent-orange)" }} />
+      </div>
+    </div>
+  );
+}
+
+function _BrandUniverseInner() {
   return (
     <section className="border-b border-[var(--rule)]" style={{ background: "color-mix(in oklab, var(--accent-orange) 4%, var(--background))" }}>
       <div className="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">

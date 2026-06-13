@@ -401,12 +401,6 @@ function AIVideos() {
 /* 5. CONTENT LIBRARY                                                  */
 /* ------------------------------------------------------------------ */
 
-const libraryAccents = [
-  "var(--accent-coral)", "var(--accent-purple)", "var(--accent-teal)",
-  "var(--accent-yellow)", "var(--accent-orange)", "var(--accent-coral)",
-  "var(--accent-purple)", "var(--accent-teal)",
-];
-
 function ContentLibrary() {
   return (
     <section id="library" className="border-b border-[var(--rule)]">
@@ -425,30 +419,76 @@ function ContentLibrary() {
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--rule)] border border-[var(--rule)]">
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {contentLibrary.map((c, i) => {
-            const accent = libraryAccents[i % libraryAccents.length];
+            const accent = c.accent ?? "var(--accent-coral)";
             return (
               <a
                 key={c.title}
                 href={c.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group relative block bg-card p-8 transition-colors hover:bg-background"
-                style={{ minHeight: "300px" }}
+                className="group relative flex flex-col overflow-hidden rounded-sm border border-[var(--rule)] bg-card shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
+                style={{ boxShadow: "0 1px 0 var(--rule)" }}
               >
-                <div className="font-label text-foreground/60 flex items-center justify-between">
-                  <span>Vol. {String(i + 1).padStart(2, "0")}</span>
-                  <span style={{ color: accent }}>●</span>
+                {/* Magazine cover */}
+                <div className="relative aspect-[3/4] overflow-hidden">
+                  <img
+                    src={c.cover}
+                    alt={c.title}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background: `linear-gradient(180deg, color-mix(in oklab, ${accent} 35%, transparent) 0%, color-mix(in oklab, ${accent} 5%, transparent) 35%, rgba(0,0,0,0.55) 100%)`,
+                    }}
+                  />
+
+                  {/* Masthead */}
+                  <div className="absolute inset-x-0 top-0 px-5 pt-5 text-background">
+                    <div className="flex items-baseline justify-between font-label">
+                      <span>The Library</span>
+                      <span>№ {String(i + 1).padStart(2, "0")}</span>
+                    </div>
+                    <div className="mt-1 h-px w-full bg-background/40" />
+                  </div>
+
+                  {/* Cover title */}
+                  <div className="absolute inset-x-0 bottom-0 px-5 pb-5 text-background">
+                    <p className="font-label text-background/85">{c.meta}</p>
+                    <h3 className="mt-2 font-serif text-5xl leading-[0.9] tracking-tight">
+                      {c.title}
+                    </h3>
+                    <p className="mt-2 font-serif italic text-lg text-background/90">articles</p>
+                  </div>
+
+                  {/* Issue band */}
+                  <div
+                    className="absolute right-4 top-16 rotate-90 origin-top-right font-label text-background"
+                    style={{ letterSpacing: "0.3em" }}
+                  >
+                    Issue · Vol I
+                  </div>
                 </div>
-                <h3 className="mt-10 font-serif text-4xl leading-tight">
-                  {c.title}
-                  <span className="italic text-foreground/50"> articles</span>
-                </h3>
-                <p className="mt-3 text-sm text-foreground/65">{c.meta}</p>
-                <div className="absolute bottom-6 left-8 right-8 flex items-center justify-between font-label">
-                  <span className="opacity-70 group-hover:opacity-100">Open folder</span>
-                  <span className="transition-transform group-hover:translate-x-1">→</span>
+
+                {/* Footer strip */}
+                <div className="flex items-center justify-between gap-3 border-t border-[var(--rule)] bg-card p-4 font-label">
+                  <span className="flex items-center gap-2 text-foreground/70">
+                    <span className="inline-block h-2 w-2 rounded-full" style={{ background: accent }} />
+                    {c.count}
+                  </span>
+                  <span className="text-foreground/60 transition-colors group-hover:text-foreground">
+                    Open issue →
+                  </span>
+                </div>
+
+                {/* Tooltip-style description on hover */}
+                <div
+                  className="pointer-events-none absolute inset-x-3 bottom-20 translate-y-2 rounded-sm border border-background/30 bg-foreground/90 p-3 text-xs text-background opacity-0 backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+                >
+                  {c.description}
                 </div>
               </a>
             );

@@ -1,29 +1,685 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useTheme } from "@/lib/theme";
+import {
+  featuredWork,
+  archive,
+  aiVideos,
+  contentLibrary,
+  brands,
+  HERO_IMAGE,
+} from "@/lib/work-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Harsh Mishra — A Creative Strategist's Design Annual" },
+      { name: "description", content: "Building systems that earn attention. A curated publication of work, archives, AI films and brand systems by marketing strategist Harsh Mishra." },
+      { property: "og:title", content: "Harsh Mishra — Design Annual" },
+      { property: "og:description", content: "Building systems that earn attention." },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground antialiased selection:bg-foreground selection:text-background">
+      <Masthead />
+      <Hero />
+      <SelectedWork />
+      <Archive />
+      <AIVideos />
+      <ContentLibrary />
+      <BrandUniverse />
+      <Systems />
+      <About />
+      <Contact />
+      <Colophon />
     </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared bits                                                         */
+/* ------------------------------------------------------------------ */
+
+function SectionLabel({ index, title, accent }: { index: string; title: string; accent?: string }) {
+  return (
+    <div className="flex items-center gap-4 font-label text-foreground/70">
+      <span
+        className="inline-block h-1.5 w-1.5 rounded-full"
+        style={{ backgroundColor: accent ?? "currentColor" }}
+      />
+      <span>Chapter {index}</span>
+      <span className="h-px flex-1 bg-[var(--rule)]" />
+      <span>{title}</span>
+    </div>
+  );
+}
+
+function Masthead() {
+  const { theme, toggle } = useTheme();
+  return (
+    <header className="sticky top-0 z-50 backdrop-blur-md bg-background/70 border-b border-[var(--rule)]">
+      <div className="mx-auto flex max-w-[1500px] items-center justify-between px-6 py-4 md:px-10">
+        <div className="flex items-baseline gap-3">
+          <span className="font-serif text-2xl italic leading-none">Harsh.</span>
+          <span className="font-label text-foreground/60">The Design Annual · Vol. 01</span>
+        </div>
+        <nav className="hidden gap-7 font-label text-foreground/70 md:flex">
+          <a href="#work" className="hover:text-foreground">Work</a>
+          <a href="#archive" className="hover:text-foreground">Archive</a>
+          <a href="#films" className="hover:text-foreground">Films</a>
+          <a href="#library" className="hover:text-foreground">Library</a>
+          <a href="#systems" className="hover:text-foreground">Systems</a>
+          <a href="#contact" className="hover:text-foreground">Contact</a>
+        </nav>
+        <button
+          onClick={toggle}
+          className="font-label rounded-full border border-[var(--rule)] px-3 py-1.5 hover:bg-foreground hover:text-background transition-colors"
+          aria-label="Toggle theme"
+        >
+          {theme === "dark" ? "☼ Light" : "☾ Dark"}
+        </button>
+      </div>
+    </header>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. HERO                                                             */
+/* ------------------------------------------------------------------ */
+
+function Hero() {
+  return (
+    <section className="relative border-b border-[var(--rule)]">
+      <div className="mx-auto grid max-w-[1500px] gap-10 px-6 pt-12 pb-20 md:grid-cols-12 md:gap-6 md:px-10 md:pt-20 md:pb-32">
+        <div className="md:col-span-7 flex flex-col justify-between">
+          <div className="flex items-center gap-3 font-label text-foreground/60">
+            <span className="inline-block h-2 w-2 rounded-full" style={{ background: "var(--accent-orange)" }} />
+            Issue 01 — Winter 2026
+          </div>
+
+          <div className="mt-10 md:mt-0">
+            <h1 className="font-serif leading-[0.86] tracking-[-0.02em] text-[18vw] md:text-[11.5rem]">
+              HARSH
+              <br />
+              <span className="italic" style={{ color: "var(--accent-orange)" }}>Mishra</span>
+            </h1>
+
+            <div className="mt-10 grid gap-2 font-serif text-2xl md:text-3xl leading-snug max-w-xl">
+              <p>Marketing Strategist.</p>
+              <p className="italic text-foreground/70">Content Systems Designer.</p>
+              <p>AI Storytelling Specialist.</p>
+            </div>
+
+            <p className="mt-10 max-w-md text-lg text-foreground/70">
+              Building systems that earn attention — for the brands people remember,
+              and the founders they follow.
+            </p>
+
+            <div className="mt-10 flex flex-wrap gap-3 font-label">
+              <a href="#work" className="rounded-full bg-foreground px-5 py-3 text-background hover:opacity-90">
+                Begin reading →
+              </a>
+              <a href="#contact" className="rounded-full border border-[var(--rule)] px-5 py-3 hover:bg-foreground hover:text-background">
+                Commission a project
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="md:col-span-5 relative">
+          <div className="sticky top-28 aspect-[4/5] w-full overflow-hidden rounded-sm bg-card">
+            <img
+              src={HERO_IMAGE}
+              alt="Harsh Mishra"
+              className="h-full w-full object-cover"
+              referrerPolicy="no-referrer"
+              loading="eager"
+            />
+            <div className="absolute left-3 top-3 font-label text-background mix-blend-difference">
+              PLATE 001 · PORTRAIT
+            </div>
+            <div className="absolute bottom-3 right-3 font-label text-background mix-blend-difference">
+              ©MMXXVI
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Ticker */}
+      <div className="overflow-hidden border-t border-[var(--rule)] bg-background py-4">
+        <div className="marquee-track flex w-max gap-12 font-serif text-2xl md:text-3xl italic whitespace-nowrap">
+          {Array.from({ length: 2 }).map((_, r) => (
+            <div key={r} className="flex items-center gap-12">
+              {["Strategy", "Editorial", "AI Film", "Founder Brand", "GEO", "Systems Design", "Narrative"].map((w, i) => (
+                <span key={`${r}-${i}`} className="flex items-center gap-12 text-foreground/80">
+                  {w}
+                  <span className="text-[var(--accent-orange)]">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. SELECTED WORK — Netflix-poster layout, no card reuse             */
+/* ------------------------------------------------------------------ */
+
+function SelectedWork() {
+  return (
+    <section id="work" className="border-b border-[var(--rule)]">
+      <div className="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">
+        <SectionLabel index="II" title="Selected Work" accent="var(--accent-coral)" />
+        <div className="mt-8 grid gap-6 md:grid-cols-12">
+          <h2 className="md:col-span-7 font-serif text-5xl md:text-7xl leading-[0.95] tracking-tight">
+            Six rooms.
+            <br />
+            <span className="italic text-foreground/60">Six different ways</span>
+            <br />
+            to earn a minute of attention.
+          </h2>
+          <p className="md:col-span-4 md:col-start-9 self-end text-foreground/70 text-lg max-w-sm">
+            A featured slate from this year's strategy work — decks, campaigns and content systems
+            shipped for category leaders.
+          </p>
+        </div>
+
+        <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredWork.map((p) => (
+            <a
+              key={p.title}
+              href={p.href}
+              target="_blank"
+              rel="noreferrer"
+              className="group relative block aspect-[3/4] overflow-hidden rounded-sm bg-card border border-[var(--rule)]"
+            >
+              <div
+                className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
+                style={{
+                  background: `radial-gradient(120% 80% at 30% 0%, ${p.accent} 0%, transparent 55%), linear-gradient(180deg, var(--card) 40%, color-mix(in oklab, ${p.accent} 22%, var(--card)) 100%)`,
+                }}
+              />
+              <div className="relative flex h-full flex-col justify-between p-6">
+                <div className="flex items-start justify-between font-label text-foreground/70">
+                  <span>{p.number}</span>
+                  <span>{p.category}</span>
+                </div>
+                <div>
+                  <div
+                    className="mb-4 inline-block h-2 w-10"
+                    style={{ background: p.accent }}
+                  />
+                  <h3 className="font-serif text-4xl md:text-5xl leading-none">{p.title}</h3>
+                  <p className="mt-3 max-w-xs text-sm text-foreground/75">{p.blurb}</p>
+                  <div className="mt-6 font-label flex items-center gap-2 opacity-70 group-hover:opacity-100">
+                    Open the case
+                    <span className="transition-transform group-hover:translate-x-1">→</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. ARCHIVE — bookshelf rows                                         */
+/* ------------------------------------------------------------------ */
+
+function Archive() {
+  return (
+    <section id="archive" className="border-b border-[var(--rule)]" style={{ background: "color-mix(in oklab, var(--accent-purple) 4%, var(--background))" }}>
+      <div className="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">
+        <SectionLabel index="III" title="The Archive" accent="var(--accent-purple)" />
+
+        <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <h2 className="font-serif text-5xl md:text-7xl leading-[0.95] max-w-2xl">
+            Every deck.
+            <span className="italic text-foreground/60"> Cataloged.</span>
+          </h2>
+          <p className="font-label text-foreground/60 max-w-xs">
+            Open shelves · Pitches, strategy memos, brand systems · Updated continuously
+          </p>
+        </div>
+
+        <div className="mt-14 divide-y divide-[var(--rule)]">
+          {archive.map((p, i) => (
+            <a
+              key={p.title}
+              href={p.href}
+              target="_blank"
+              rel="noreferrer"
+              className="group grid grid-cols-12 items-center gap-4 py-6 md:py-8 transition-colors hover:bg-card"
+            >
+              <span className="col-span-2 md:col-span-1 font-label text-foreground/60">A.{String(i + 1).padStart(2, "0")}</span>
+              <span
+                className="hidden md:block md:col-span-1 h-3 w-3 rounded-full"
+                style={{ background: p.accent }}
+              />
+              <h3 className="col-span-10 md:col-span-5 font-serif text-3xl md:text-5xl leading-none transition-transform group-hover:translate-x-2">
+                {p.title}
+              </h3>
+              <span className="col-span-7 md:col-span-3 font-label text-foreground/70">{p.category}</span>
+              <span className="col-span-5 md:col-span-2 text-right font-label opacity-70 group-hover:opacity-100">
+                Open Deck →
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. AI VIDEOS & SCRIPTS                                              */
+/* ------------------------------------------------------------------ */
+
+function AIVideos() {
+  return (
+    <section id="films" className="border-b border-[var(--rule)] bg-foreground text-background">
+      <div className="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">
+        <div className="flex items-center gap-4 font-label text-background/70">
+          <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: "var(--accent-yellow)" }} />
+          <span>Chapter IV</span>
+          <span className="h-px flex-1 bg-background/20" />
+          <span>AI Videos &amp; Scripts</span>
+        </div>
+
+        <h2 className="mt-10 font-serif text-6xl md:text-[8rem] leading-[0.9] tracking-tight">
+          AI VIDEOS
+          <br />
+          <span className="italic" style={{ color: "var(--accent-yellow)" }}>&amp; scripts</span>
+        </h2>
+
+        <p className="mt-8 max-w-xl text-background/70 text-lg">
+          Generative film systems built for brands — concept, script, shotlist, and edit
+          assembled with AI as a co-director.
+        </p>
+
+        <div className="mt-16 grid gap-px bg-background/10 md:grid-cols-2 lg:grid-cols-3 border border-background/10">
+          {aiVideos.map((v, i) => (
+            <a
+              key={v.title}
+              href={v.href}
+              target="_blank"
+              rel="noreferrer"
+              className="group relative block bg-foreground p-8 transition-colors hover:bg-background/5"
+              style={{ minHeight: "260px" }}
+            >
+              <div className="flex items-start justify-between font-label text-background/60">
+                <span>Reel {String(i + 1).padStart(2, "0")}</span>
+                <span>{v.meta}</span>
+              </div>
+              <h3 className="mt-16 font-serif text-3xl md:text-4xl leading-tight">
+                {v.title}
+              </h3>
+              <div className="mt-6 flex items-center gap-2 font-label opacity-70 group-hover:opacity-100">
+                Open folder
+                <span className="transition-transform group-hover:translate-x-1">→</span>
+              </div>
+              <span
+                className="absolute bottom-0 left-0 h-px w-0 transition-all duration-500 group-hover:w-full"
+                style={{ background: "var(--accent-yellow)" }}
+              />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. CONTENT LIBRARY                                                  */
+/* ------------------------------------------------------------------ */
+
+const libraryAccents = [
+  "var(--accent-coral)", "var(--accent-purple)", "var(--accent-teal)",
+  "var(--accent-yellow)", "var(--accent-orange)", "var(--accent-coral)",
+  "var(--accent-purple)", "var(--accent-teal)",
+];
+
+function ContentLibrary() {
+  return (
+    <section id="library" className="border-b border-[var(--rule)]">
+      <div className="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">
+        <SectionLabel index="V" title="The Content Library" accent="var(--accent-teal)" />
+
+        <div className="mt-8 grid gap-10 md:grid-cols-12 items-end">
+          <h2 className="md:col-span-8 font-serif text-5xl md:text-7xl leading-[0.95]">
+            Eighty articles.
+            <br />
+            <span className="italic text-foreground/60">Eight verticals.</span>
+          </h2>
+          <p className="md:col-span-4 text-foreground/70">
+            Editorial covers, each opening into a working catalog. Long-form,
+            short-form, ghostwritten, ranked.
+          </p>
+        </div>
+
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--rule)] border border-[var(--rule)]">
+          {contentLibrary.map((c, i) => {
+            const accent = libraryAccents[i % libraryAccents.length];
+            return (
+              <a
+                key={c.title}
+                href={c.href}
+                target="_blank"
+                rel="noreferrer"
+                className="group relative block bg-card p-8 transition-colors hover:bg-background"
+                style={{ minHeight: "300px" }}
+              >
+                <div className="font-label text-foreground/60 flex items-center justify-between">
+                  <span>Vol. {String(i + 1).padStart(2, "0")}</span>
+                  <span style={{ color: accent }}>●</span>
+                </div>
+                <h3 className="mt-10 font-serif text-4xl leading-tight">
+                  {c.title}
+                  <span className="italic text-foreground/50"> articles</span>
+                </h3>
+                <p className="mt-3 text-sm text-foreground/65">{c.meta}</p>
+                <div className="absolute bottom-6 left-8 right-8 flex items-center justify-between font-label">
+                  <span className="opacity-70 group-hover:opacity-100">Open folder</span>
+                  <span className="transition-transform group-hover:translate-x-1">→</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. BRAND UNIVERSE — wordmark marquee wall                           */
+/* ------------------------------------------------------------------ */
+
+function BrandUniverse() {
+  const rows = [brands.slice(0, 8), brands.slice(8, 15), brands.slice(15)];
+  return (
+    <section className="border-b border-[var(--rule)]" style={{ background: "color-mix(in oklab, var(--accent-orange) 5%, var(--background))" }}>
+      <div className="mx-auto max-w-[1500px] px-6 pt-20 md:px-10 md:pt-32">
+        <SectionLabel index="VI" title="The Brand Universe" accent="var(--accent-orange)" />
+        <h2 className="mt-8 font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">
+          Twenty-two rooms.
+          <span className="italic text-foreground/60"> One operator.</span>
+        </h2>
+      </div>
+
+      <div className="mt-16 space-y-2 overflow-hidden pb-20 md:pb-32">
+        {rows.map((row, r) => (
+          <div key={r} className="overflow-hidden border-y border-[var(--rule)] py-6">
+            <div
+              className="marquee-track flex w-max items-center gap-16 whitespace-nowrap"
+              style={{ animationDirection: r % 2 ? "reverse" : "normal", animationDuration: `${50 + r * 8}s` }}
+            >
+              {[...row, ...row, ...row].map((b, i) => (
+                <span key={`${r}-${i}`} className="flex items-center gap-16 font-serif italic text-5xl md:text-7xl text-foreground/85">
+                  {b}
+                  <span className="text-[var(--accent-orange)] not-italic">✦</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. SYSTEMS — full-bleed diagrams                                    */
+/* ------------------------------------------------------------------ */
+
+const systems = [
+  {
+    name: "The Content Engine",
+    code: "SYS·01",
+    accent: "var(--accent-coral)",
+    pillars: ["Intake", "Strategy", "Editorial", "Distribution", "Compounding"],
+    blurb: "An always-on factory for branded content. Briefs in. Ranked, repurposed, attributed content out.",
+  },
+  {
+    name: "The GEO Engine",
+    code: "SYS·02",
+    accent: "var(--accent-purple)",
+    pillars: ["Prompts", "Entities", "Citations", "Schema", "Surfacing"],
+    blurb: "Generative Engine Optimization. Built so AI search models cite your brand by name.",
+  },
+  {
+    name: "The Founder Engine",
+    code: "SYS·03",
+    accent: "var(--accent-teal)",
+    pillars: ["Voice", "Narrative", "Cadence", "Proof", "Pipeline"],
+    blurb: "A founder-brand operating system. Turns thought-leadership into measurable demand.",
+  },
+];
+
+function Systems() {
+  return (
+    <section id="systems" className="border-b border-[var(--rule)]">
+      <div className="mx-auto max-w-[1500px] px-6 pt-20 md:px-10 md:pt-32">
+        <SectionLabel index="VII" title="The Systems" accent="var(--accent-coral)" />
+        <h2 className="mt-8 font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">
+          Not retainers.
+          <br />
+          <span className="italic text-foreground/60">Operating systems</span> for attention.
+        </h2>
+      </div>
+
+      <div>
+        {systems.map((s, i) => (
+          <div
+            key={s.name}
+            className="border-t border-[var(--rule)] py-20 md:py-32"
+            style={{ background: `color-mix(in oklab, ${s.accent} 6%, var(--background))` }}
+          >
+            <div className="mx-auto max-w-[1500px] px-6 md:px-10 grid gap-10 md:grid-cols-12">
+              <div className="md:col-span-4 flex flex-col gap-6">
+                <span className="font-label" style={{ color: s.accent }}>{s.code}</span>
+                <h3 className="font-serif text-5xl md:text-6xl leading-[0.95]">{s.name}</h3>
+                <p className="text-foreground/70 max-w-sm">{s.blurb}</p>
+              </div>
+              <div className="md:col-span-8">
+                <div className="grid grid-cols-5 gap-2 md:gap-4 items-stretch">
+                  {s.pillars.map((p, idx) => (
+                    <div
+                      key={p}
+                      className="relative rounded-sm border border-[var(--rule)] bg-card p-3 md:p-5 flex flex-col justify-between min-h-[140px] md:min-h-[220px]"
+                      style={{ transform: `translateY(${idx % 2 === 0 ? 0 : 20}px)` }}
+                    >
+                      <span className="font-label text-foreground/60">{String(idx + 1).padStart(2, "0")}</span>
+                      <span className="font-serif text-xl md:text-3xl leading-tight">{p}</span>
+                      <span
+                        className="absolute bottom-0 left-0 h-1 w-full"
+                        style={{ background: s.accent, opacity: 0.6 }}
+                      />
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-8 flex items-center gap-4 font-label text-foreground/60">
+                  <span className="h-px flex-1" style={{ background: s.accent, opacity: 0.4 }} />
+                  flow → compounding outcomes
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 8. ABOUT — magazine spread                                          */
+/* ------------------------------------------------------------------ */
+
+const stats = [
+  { k: "6+", v: "Years building brands" },
+  { k: "20+", v: "Brands operated for" },
+  { k: "3.5×", v: "Average ROI delivered" },
+  { k: "45%", v: "Organic growth lift" },
+  { k: "80+", v: "Long-form articles shipped" },
+];
+
+function About() {
+  return (
+    <section id="about" className="border-b border-[var(--rule)]">
+      <div className="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">
+        <SectionLabel index="VIII" title="The Operator" accent="var(--accent-yellow)" />
+
+        <div className="mt-12 grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-2 font-label text-foreground/60">
+            A note from the editor
+          </div>
+          <div className="md:col-span-7">
+            <p className="font-serif text-3xl md:text-5xl leading-[1.1]">
+              <span className="italic text-foreground/60">I'm</span> Harsh — a marketing strategist who treats content
+              like infrastructure. I design the system, write the cornerstone, and stay
+              long enough to <span style={{ color: "var(--accent-yellow)" }}>see it compound.</span>
+            </p>
+            <p className="mt-8 max-w-xl text-lg text-foreground/75">
+              Over six years, I've sat between the founder's keyboard and the brand's
+              audience — for category leaders in surfaces, dairy, wealth, automotive,
+              education and SaaS. I don't believe in single-channel wins. I build the
+              engine, then I tune it.
+            </p>
+          </div>
+          <div className="md:col-span-3 border-l border-[var(--rule)] pl-6">
+            <p className="font-label text-foreground/60">Disciplines</p>
+            <ul className="mt-4 space-y-2 font-serif text-xl italic">
+              <li>Brand &amp; positioning</li>
+              <li>Editorial systems</li>
+              <li>AI film direction</li>
+              <li>GEO &amp; entity SEO</li>
+              <li>Founder-led growth</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-20 grid grid-cols-2 md:grid-cols-5 gap-px bg-[var(--rule)] border border-[var(--rule)]">
+          {stats.map((s) => (
+            <div key={s.v} className="bg-background p-6 md:p-8">
+              <div className="font-serif text-5xl md:text-7xl leading-none">{s.k}</div>
+              <div className="mt-3 font-label text-foreground/60">{s.v}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 9. CONTACT — closing experience                                     */
+/* ------------------------------------------------------------------ */
+
+function Contact() {
+  return (
+    <section
+      id="contact"
+      className="relative overflow-hidden"
+      style={{
+        background:
+          "radial-gradient(60% 60% at 20% 20%, color-mix(in oklab, var(--accent-orange) 22%, transparent) 0%, transparent 60%), radial-gradient(60% 60% at 80% 80%, color-mix(in oklab, var(--accent-purple) 22%, transparent) 0%, transparent 60%), var(--background)",
+      }}
+    >
+      <div className="mx-auto max-w-[1500px] px-6 py-24 md:px-10 md:py-40 grid gap-12 md:grid-cols-12 items-center">
+        <div className="md:col-span-7">
+          <SectionLabel index="IX" title="The Final Spread" accent="var(--accent-orange)" />
+          <h2 className="mt-10 font-serif text-6xl md:text-[7.5rem] leading-[0.9] tracking-tight">
+            Let's build
+            <br />
+            <span className="italic">something</span>
+            <br />
+            people <span style={{ color: "var(--accent-orange)" }}>remember.</span>
+          </h2>
+          <p className="mt-10 font-serif italic text-2xl md:text-3xl text-foreground/75 max-w-xl">
+            "I don't build content.
+            <br />
+            I build systems that earn attention."
+          </p>
+        </div>
+
+        <div className="md:col-span-5">
+          <div className="rounded-2xl border border-[var(--rule)] bg-card/60 backdrop-blur-xl p-8 md:p-10 shadow-2xl">
+            <p className="font-label text-foreground/60">Direct correspondence</p>
+
+            <CopyLine label="Email" value="harsh@example.com" />
+            <CopyLine label="Phone" value="+91 00000 00000" />
+
+            <div className="mt-8 flex flex-wrap gap-3 font-label">
+              <a
+                href="#"
+                className="rounded-full bg-foreground text-background px-5 py-3 hover:opacity-90"
+              >
+                Download résumé ↓
+              </a>
+              <a
+                href="https://www.linkedin.com"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-[var(--rule)] px-5 py-3 hover:bg-foreground hover:text-background transition-colors"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
+
+            <div className="mt-10 grid grid-cols-2 gap-4 font-label text-foreground/60">
+              <div>
+                <p className="text-foreground/40">Based</p>
+                <p className="mt-1 text-foreground">India · Remote-first</p>
+              </div>
+              <div>
+                <p className="text-foreground/40">Bookings</p>
+                <p className="mt-1 text-foreground">Q1 2026 — open</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CopyLine({ label, value }: { label: string; value: string }) {
+  return (
+    <button
+      onClick={() => { try { navigator.clipboard.writeText(value); } catch {} }}
+      className="group mt-6 flex w-full items-baseline justify-between gap-4 border-b border-[var(--rule)] pb-3 text-left"
+    >
+      <span className="font-label text-foreground/60">{label}</span>
+      <span className="font-serif text-2xl md:text-3xl truncate group-hover:text-[var(--accent-orange)] transition-colors">
+        {value}
+      </span>
+      <span className="font-label opacity-0 group-hover:opacity-100 transition-opacity">Copy ⧉</span>
+    </button>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Colophon                                                            */
+/* ------------------------------------------------------------------ */
+
+function Colophon() {
+  return (
+    <footer className="border-t border-[var(--rule)] bg-background">
+      <div className="mx-auto max-w-[1500px] px-6 md:px-10 py-10 grid gap-6 md:grid-cols-3 font-label text-foreground/60">
+        <p>© MMXXVI — Harsh Mishra. The Design Annual, Volume One.</p>
+        <p className="md:text-center">Set in Instrument Serif &amp; Switzer.</p>
+        <p className="md:text-right">An independently published portfolio publication.</p>
+      </div>
+    </footer>
   );
 }

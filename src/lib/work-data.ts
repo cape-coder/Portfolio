@@ -7,6 +7,7 @@ export type Project = {
   blurb: string;
   year?: string;
   format?: string;
+  cover?: string;
 };
 
 export const featuredWork: Project[] = [
@@ -17,6 +18,7 @@ export const featuredWork: Project[] = [
     href: "https://docs.google.com/presentation/d/1gyN-ei1xF3CThNAhg_1HFtL6d7mpR3k2/edit",
     accent: "var(--accent-orange)",
     blurb: "Repositioning a premium surfaces brand for the Indian luxury interiors market.",
+    cover: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=80&auto=format&fit=crop",
   },
   {
     number: "02",
@@ -25,6 +27,7 @@ export const featuredWork: Project[] = [
     href: "https://drive.google.com/file/d/1elWF1tIm9dli-W4WHqXUph9q7xuUktU8/view",
     accent: "var(--accent-coral)",
     blurb: "A culturally rooted campaign system for India's most iconic dairy brand.",
+    cover: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=1400&q=80&auto=format&fit=crop",
   },
   {
     number: "03",
@@ -33,6 +36,7 @@ export const featuredWork: Project[] = [
     href: "https://drive.google.com/file/d/1EaeVEzyqDq1NTYbl9UO9Of5T_M3ox3WN/view",
     accent: "var(--accent-purple)",
     blurb: "A trust-led content engine for ultra-HNI wealth advisory.",
+    cover: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1400&q=80&auto=format&fit=crop",
   },
   {
     number: "04",
@@ -41,6 +45,7 @@ export const featuredWork: Project[] = [
     href: "https://drive.google.com/file/d/1_nIwhDI1Z-XBNPljW4MFJtUMWl6e22sb/view",
     accent: "var(--accent-teal)",
     blurb: "Translating institutional research into retail-grade narrative.",
+    cover: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1400&q=80&auto=format&fit=crop",
   },
   {
     number: "05",
@@ -49,6 +54,7 @@ export const featuredWork: Project[] = [
     href: "https://drive.google.com/file/d/1KpLGjiQHjgypRKqa4b5kZ2BOeylVwlMw/view",
     accent: "var(--accent-yellow)",
     blurb: "Reframing destination management as cinematic editorial.",
+    cover: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1400&q=80&auto=format&fit=crop",
   },
   {
     number: "06",
@@ -57,27 +63,28 @@ export const featuredWork: Project[] = [
     href: "https://docs.google.com/presentation/d/1mB-RZTy5-RGGi22jaZSgaMXED1BHjsyq/edit",
     accent: "var(--accent-orange)",
     blurb: "Re-entering a heritage tech brand into the Indian living room.",
+    cover: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=1400&q=80&auto=format&fit=crop",
   },
 ];
 
 export const archive: Project[] = [
-  { number: "01", title: "Caesarstone", category: "Premium Surfaces", format: "Pitch Deck", year: "2025", href: "https://docs.google.com/presentation/d/1gyN-ei1xF3CThNAhg_1HFtL6d7mpR3k2/edit", accent: "var(--accent-orange)", blurb: "Repositioning a premium surfaces brand for Indian luxury interiors." },
-  { number: "02", title: "Amul Pitch", category: "Dairy / FMCG", format: "Strategy Pitch", year: "2025", href: "https://drive.google.com/file/d/118VNnNprA0vfdnY8zd4rYg5rNnJMkJyY/view", accent: "var(--accent-coral)", blurb: "Full strategy pitch for India's most iconic dairy brand." },
-  { number: "03", title: "Amul Campaign Idea", category: "FMCG / Campaign", format: "Campaign Concept", year: "2025", href: "https://drive.google.com/file/d/1elWF1tIm9dli-W4WHqXUph9q7xuUktU8/view", accent: "var(--accent-coral)", blurb: "A culturally rooted campaign system built around Indian memory." },
-  { number: "04", title: "Nuvama Wealth", category: "Wealth Management", format: "Content System", year: "2025", href: "https://drive.google.com/file/d/1EaeVEzyqDq1NTYbl9UO9Of5T_M3ox3WN/view", accent: "var(--accent-purple)", blurb: "A trust-led content engine for ultra-HNI wealth advisory." },
-  { number: "05", title: "Emkay Global", category: "Financial Services", format: "Pitch Deck", year: "2025", href: "https://drive.google.com/file/d/1_nIwhDI1Z-XBNPljW4MFJtUMWl6e22sb/view", accent: "var(--accent-teal)", blurb: "Translating institutional research into retail-grade narrative." },
-  { number: "06", title: "Tamarind Global", category: "Hospitality", format: "Experience Deck", year: "2024", href: "https://drive.google.com/file/d/1KpLGjiQHjgypRKqa4b5kZ2BOeylVwlMw/view", accent: "var(--accent-yellow)", blurb: "Reframing destination management as cinematic editorial." },
-  { number: "07", title: "Daewoo India", category: "Consumer Electronics", format: "Re-entry Pitch", year: "2024", href: "https://docs.google.com/presentation/d/1mB-RZTy5-RGGi22jaZSgaMXED1BHjsyq/edit", accent: "var(--accent-orange)", blurb: "Re-entering a heritage tech brand into the Indian living room." },
-  { number: "08", title: "Ayouthveda", category: "Beauty / Ayurveda", format: "Brand Pitch", year: "2025", href: "https://drive.google.com/file/d/1dsfrWEVDXXer-IRXiM-wELH9J49W7wCs/view", accent: "var(--accent-teal)", blurb: "A modern-Ayurveda beauty positioning rooted in clinical credibility." },
-  { number: "09", title: "Dr Shroff", category: "Healthcare", format: "Brand Deck", year: "2025", href: "https://drive.google.com/file/d/1zFQpQKi2OXxTFF0lt3-hSzsQe3PFu_VP/view", accent: "var(--accent-purple)", blurb: "Strategic positioning for a legacy eye-care institution." },
-  { number: "10", title: "Motofyx", category: "Automotive / Aftermarket", format: "Pitch Deck", year: "2024", href: "https://drive.google.com/file/d/1RCc24gQ90Atl11mrxxN5gR0xfrKvos0o/view", accent: "var(--accent-coral)", blurb: "Reimagining the on-demand car service experience." },
-  { number: "11", title: "Hariom Pipes", category: "Infrastructure / B2B", format: "Investor Pitch", year: "2024", href: "https://drive.google.com/file/d/1vckHNOIWpNHy4jahLAAGlMT15hFgo4df/view", accent: "var(--accent-yellow)", blurb: "Narrative engineering for an industrial steel pipes manufacturer." },
-  { number: "12", title: "Gulshan", category: "Real Estate / Luxury", format: "Brand Pitch", year: "2025", href: "https://drive.google.com/file/d/1N5GH3cfSIxepUHbUaHwbskCRtsNylSVn/view", accent: "var(--accent-orange)", blurb: "Repositioning a real-estate house for the new luxury buyer." },
-  { number: "13", title: "Pressto", category: "Premium Laundry", format: "Strategy Pitch", year: "2024", href: "https://drive.google.com/file/d/1QaKYHxKb0GbKkJtu6C3lrAPofzzyhIOl/view", accent: "var(--accent-teal)", blurb: "Service-design and brand for a Spanish-origin laundry network." },
-  { number: "14", title: "100 Pipers", category: "Spirits / Premium", format: "Campaign Pitch", year: "2025", href: "https://drive.google.com/file/d/1RV_Sod4bgbQdoS8wsUVF4y4fLNC_ARpt/view", accent: "var(--accent-purple)", blurb: "A modern toast to a heritage scotch — culture-led activation." },
-  { number: "15", title: "21 Shots", category: "Beverage / Youth", format: "Brand Launch", year: "2025", href: "https://drive.google.com/file/d/1Q3Kj065P1-TkO8G6Toy-LdTFmuPxXm4E/view", accent: "var(--accent-coral)", blurb: "A challenger-spirit identity built for India's Gen-Z bar." },
-  { number: "16", title: "SAS", category: "Enterprise / SaaS", format: "Strategy Memo", year: "2024", href: "https://drive.google.com/file/d/1oRMchl9X3-oKLaYQCS_X1xkoDFHlL2IO/view", accent: "var(--accent-yellow)", blurb: "Content-led demand engine for an analytics enterprise." },
-  { number: "17", title: "Rainbow Hospitals", category: "Healthcare / Women & Child", format: "Brand Deck", year: "2025", href: "https://drive.google.com/file/d/1rRcPGkeEgvYqgToGHNidqT7roOiFFbUw/view", accent: "var(--accent-teal)", blurb: "A trust-first narrative for a leading paediatric chain." },
+  { number: "01", title: "Caesarstone", category: "Premium Surfaces", format: "Pitch Deck", year: "2025", href: "https://docs.google.com/presentation/d/1gyN-ei1xF3CThNAhg_1HFtL6d7mpR3k2/edit", accent: "var(--accent-orange)", blurb: "Repositioning a premium surfaces brand for Indian luxury interiors.", cover: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80&auto=format&fit=crop" },
+  { number: "02", title: "Amul Pitch", category: "Dairy / FMCG", format: "Strategy Pitch", year: "2025", href: "https://drive.google.com/file/d/118VNnNprA0vfdnY8zd4rYg5rNnJMkJyY/view", accent: "var(--accent-coral)", blurb: "Full strategy pitch for India's most iconic dairy brand.", cover: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=1200&q=80&auto=format&fit=crop" },
+  { number: "03", title: "Amul Campaign Idea", category: "FMCG / Campaign", format: "Campaign Concept", year: "2025", href: "https://drive.google.com/file/d/1elWF1tIm9dli-W4WHqXUph9q7xuUktU8/view", accent: "var(--accent-coral)", blurb: "A culturally rooted campaign system built around Indian memory.", cover: "https://images.unsplash.com/photo-1563865436914-3a8d2efc7d24?w=1200&q=80&auto=format&fit=crop" },
+  { number: "04", title: "Nuvama Wealth", category: "Wealth Management", format: "Content System", year: "2025", href: "https://drive.google.com/file/d/1EaeVEzyqDq1NTYbl9UO9Of5T_M3ox3WN/view", accent: "var(--accent-purple)", blurb: "A trust-led content engine for ultra-HNI wealth advisory.", cover: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80&auto=format&fit=crop" },
+  { number: "05", title: "Emkay Global", category: "Financial Services", format: "Pitch Deck", year: "2025", href: "https://drive.google.com/file/d/1_nIwhDI1Z-XBNPljW4MFJtUMWl6e22sb/view", accent: "var(--accent-teal)", blurb: "Translating institutional research into retail-grade narrative.", cover: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&q=80&auto=format&fit=crop" },
+  { number: "06", title: "Tamarind Global", category: "Hospitality", format: "Experience Deck", year: "2024", href: "https://drive.google.com/file/d/1KpLGjiQHjgypRKqa4b5kZ2BOeylVwlMw/view", accent: "var(--accent-yellow)", blurb: "Reframing destination management as cinematic editorial.", cover: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1200&q=80&auto=format&fit=crop" },
+  { number: "07", title: "Daewoo India", category: "Consumer Electronics", format: "Re-entry Pitch", year: "2024", href: "https://docs.google.com/presentation/d/1mB-RZTy5-RGGi22jaZSgaMXED1BHjsyq/edit", accent: "var(--accent-orange)", blurb: "Re-entering a heritage tech brand into the Indian living room.", cover: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=1200&q=80&auto=format&fit=crop" },
+  { number: "08", title: "Ayouthveda", category: "Beauty / Ayurveda", format: "Brand Pitch", year: "2025", href: "https://drive.google.com/file/d/1dsfrWEVDXXer-IRXiM-wELH9J49W7wCs/view", accent: "var(--accent-teal)", blurb: "A modern-Ayurveda beauty positioning rooted in clinical credibility.", cover: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=1200&q=80&auto=format&fit=crop" },
+  { number: "09", title: "Dr Shroff", category: "Healthcare", format: "Brand Deck", year: "2025", href: "https://drive.google.com/file/d/1zFQpQKi2OXxTFF0lt3-hSzsQe3PFu_VP/view", accent: "var(--accent-purple)", blurb: "Strategic positioning for a legacy eye-care institution.", cover: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1200&q=80&auto=format&fit=crop" },
+  { number: "10", title: "Motofyx", category: "Automotive / Aftermarket", format: "Pitch Deck", year: "2024", href: "https://drive.google.com/file/d/1RCc24gQ90Atl11mrxxN5gR0xfrKvos0o/view", accent: "var(--accent-coral)", blurb: "Reimagining the on-demand car service experience.", cover: "https://images.unsplash.com/photo-1486006920555-c77dcf18193c?w=1200&q=80&auto=format&fit=crop" },
+  { number: "11", title: "Hariom Pipes", category: "Infrastructure / B2B", format: "Investor Pitch", year: "2024", href: "https://drive.google.com/file/d/1vckHNOIWpNHy4jahLAAGlMT15hFgo4df/view", accent: "var(--accent-yellow)", blurb: "Narrative engineering for an industrial steel pipes manufacturer.", cover: "https://images.unsplash.com/photo-1565939271438-2e4f04a08b0a?w=1200&q=80&auto=format&fit=crop" },
+  { number: "12", title: "Gulshan", category: "Real Estate / Luxury", format: "Brand Pitch", year: "2025", href: "https://drive.google.com/file/d/1N5GH3cfSIxepUHbUaHwbskCRtsNylSVn/view", accent: "var(--accent-orange)", blurb: "Repositioning a real-estate house for the new luxury buyer.", cover: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=80&auto=format&fit=crop" },
+  { number: "13", title: "Pressto", category: "Premium Laundry", format: "Strategy Pitch", year: "2024", href: "https://drive.google.com/file/d/1QaKYHxKb0GbKkJtu6C3lrAPofzzyhIOl/view", accent: "var(--accent-teal)", blurb: "Service-design and brand for a Spanish-origin laundry network.", cover: "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=1200&q=80&auto=format&fit=crop" },
+  { number: "14", title: "100 Pipers", category: "Spirits / Premium", format: "Campaign Pitch", year: "2025", href: "https://drive.google.com/file/d/1RV_Sod4bgbQdoS8wsUVF4y4fLNC_ARpt/view", accent: "var(--accent-purple)", blurb: "A modern toast to a heritage scotch — culture-led activation.", cover: "https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=1200&q=80&auto=format&fit=crop" },
+  { number: "15", title: "21 Shots", category: "Beverage / Youth", format: "Brand Launch", year: "2025", href: "https://drive.google.com/file/d/1Q3Kj065P1-TkO8G6Toy-LdTFmuPxXm4E/view", accent: "var(--accent-coral)", blurb: "A challenger-spirit identity built for India's Gen-Z bar.", cover: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1200&q=80&auto=format&fit=crop" },
+  { number: "16", title: "SAS", category: "Enterprise / SaaS", format: "Strategy Memo", year: "2024", href: "https://drive.google.com/file/d/1oRMchl9X3-oKLaYQCS_X1xkoDFHlL2IO/view", accent: "var(--accent-yellow)", blurb: "Content-led demand engine for an analytics enterprise.", cover: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&auto=format&fit=crop" },
+  { number: "17", title: "Rainbow Hospitals", category: "Healthcare / Women & Child", format: "Brand Deck", year: "2025", href: "https://drive.google.com/file/d/1rRcPGkeEgvYqgToGHNidqT7roOiFFbUw/view", accent: "var(--accent-teal)", blurb: "A trust-first narrative for a leading paediatric chain.", cover: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80&auto=format&fit=crop" },
 ];
 
 export type FolderItem = {

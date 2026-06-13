@@ -18,6 +18,7 @@ export const featuredWork: Project[] = [
     href: "https://docs.google.com/presentation/d/1gyN-ei1xF3CThNAhg_1HFtL6d7mpR3k2/edit",
     accent: "var(--accent-orange)",
     blurb: "Repositioning a premium surfaces brand for the Indian luxury interiors market.",
+    cover: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=80&auto=format&fit=crop",
   },
   {
     number: "02",
@@ -26,6 +27,7 @@ export const featuredWork: Project[] = [
     href: "https://drive.google.com/file/d/1elWF1tIm9dli-W4WHqXUph9q7xuUktU8/view",
     accent: "var(--accent-coral)",
     blurb: "A culturally rooted campaign system for India's most iconic dairy brand.",
+    cover: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=1400&q=80&auto=format&fit=crop",
   },
   {
     number: "03",
@@ -34,6 +36,7 @@ export const featuredWork: Project[] = [
     href: "https://drive.google.com/file/d/1EaeVEzyqDq1NTYbl9UO9Of5T_M3ox3WN/view",
     accent: "var(--accent-purple)",
     blurb: "A trust-led content engine for ultra-HNI wealth advisory.",
+    cover: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1400&q=80&auto=format&fit=crop",
   },
   {
     number: "04",
@@ -42,6 +45,7 @@ export const featuredWork: Project[] = [
     href: "https://drive.google.com/file/d/1_nIwhDI1Z-XBNPljW4MFJtUMWl6e22sb/view",
     accent: "var(--accent-teal)",
     blurb: "Translating institutional research into retail-grade narrative.",
+    cover: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1400&q=80&auto=format&fit=crop",
   },
   {
     number: "05",
@@ -50,6 +54,7 @@ export const featuredWork: Project[] = [
     href: "https://drive.google.com/file/d/1KpLGjiQHjgypRKqa4b5kZ2BOeylVwlMw/view",
     accent: "var(--accent-yellow)",
     blurb: "Reframing destination management as cinematic editorial.",
+    cover: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1400&q=80&auto=format&fit=crop",
   },
   {
     number: "06",
@@ -58,6 +63,7 @@ export const featuredWork: Project[] = [
     href: "https://docs.google.com/presentation/d/1mB-RZTy5-RGGi22jaZSgaMXED1BHjsyq/edit",
     accent: "var(--accent-orange)",
     blurb: "Re-entering a heritage tech brand into the Indian living room.",
+    cover: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=1400&q=80&auto=format&fit=crop",
   },
 ];
 

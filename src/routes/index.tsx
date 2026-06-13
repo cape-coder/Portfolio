@@ -236,6 +236,13 @@ function SelectedWork() {
 /* ------------------------------------------------------------------ */
 
 function Archive() {
+  const groups = archive.reduce<Record<string, typeof archive>>((acc, p) => {
+    const y = p.year ?? "—";
+    (acc[y] ||= []).push(p);
+    return acc;
+  }, {});
+  const years = Object.keys(groups).sort().reverse();
+
   return (
     <section id="archive" className="border-b border-[var(--rule)]" style={{ background: "color-mix(in oklab, var(--accent-purple) 4%, var(--background))" }}>
       <div className="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">
@@ -246,35 +253,66 @@ function Archive() {
             Every deck.
             <span className="italic text-foreground/60"> Cataloged.</span>
           </h2>
-          <p className="font-label text-foreground/60 max-w-xs">
-            Open shelves · Pitches, strategy memos, brand systems · Updated continuously
-          </p>
+          <div className="font-label text-foreground/60 max-w-xs space-y-1">
+            <p>The Strategist's Library</p>
+            <p>{archive.length} catalogued · Pitches, memos, brand systems</p>
+            <p>Open shelves · Updated continuously</p>
+          </div>
         </div>
 
-        <div className="mt-14 divide-y divide-[var(--rule)]">
-          {archive.map((p, i) => (
-            <a
-              key={p.title}
-              href={p.href}
-              target="_blank"
-              rel="noreferrer"
-              className="group grid grid-cols-12 items-center gap-4 py-6 md:py-8 transition-colors hover:bg-card"
-            >
-              <span className="col-span-2 md:col-span-1 font-label text-foreground/60">A.{String(i + 1).padStart(2, "0")}</span>
-              <span
-                className="hidden md:block md:col-span-1 h-3 w-3 rounded-full"
-                style={{ background: p.accent }}
-              />
-              <h3 className="col-span-10 md:col-span-5 font-serif text-3xl md:text-5xl leading-none transition-transform group-hover:translate-x-2">
-                {p.title}
-              </h3>
-              <span className="col-span-7 md:col-span-3 font-label text-foreground/70">{p.category}</span>
-              <span className="col-span-5 md:col-span-2 text-right font-label opacity-70 group-hover:opacity-100">
-                Open Deck →
-              </span>
-            </a>
-          ))}
+        {/* Index strip — library card header */}
+        <div className="mt-14 hidden md:grid grid-cols-12 gap-4 border-y border-[var(--rule)] py-3 font-label text-foreground/50">
+          <span className="col-span-1">Call №</span>
+          <span className="col-span-4">Title</span>
+          <span className="col-span-3">Category</span>
+          <span className="col-span-2">Format</span>
+          <span className="col-span-1">Year</span>
+          <span className="col-span-1 text-right">Open</span>
         </div>
+
+        {years.map((year) => (
+          <div key={year} className="mt-12">
+            <div className="mb-4 flex items-baseline gap-6">
+              <span className="font-serif text-6xl md:text-7xl italic text-foreground/15 leading-none">{year}</span>
+              <span className="h-px flex-1 bg-[var(--rule)]" />
+              <span className="font-label text-foreground/50">Shelf · {groups[year].length} deck{groups[year].length > 1 ? "s" : ""}</span>
+            </div>
+
+            <div className="divide-y divide-[var(--rule)]">
+              {groups[year].map((p) => (
+                <a
+                  key={p.title}
+                  href={p.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group relative grid grid-cols-12 items-center gap-4 py-5 md:py-6 transition-colors hover:bg-card"
+                >
+                  <span
+                    aria-hidden
+                    className="absolute left-0 top-0 h-full w-0.5 origin-top scale-y-0 transition-transform duration-300 group-hover:scale-y-100"
+                    style={{ background: p.accent }}
+                  />
+                  <span className="col-span-2 md:col-span-1 font-label text-foreground/60">A.{p.number}</span>
+                  <div className="col-span-10 md:col-span-4 flex items-center gap-3">
+                    <span
+                      className="hidden md:inline-block h-2 w-2 rounded-full"
+                      style={{ background: p.accent }}
+                    />
+                    <h3 className="font-serif text-2xl md:text-4xl leading-none transition-transform group-hover:translate-x-2">
+                      {p.title}
+                    </h3>
+                  </div>
+                  <span className="col-span-7 md:col-span-3 font-label text-foreground/70">{p.category}</span>
+                  <span className="col-span-5 md:col-span-2 font-label text-foreground/55">{p.format}</span>
+                  <span className="hidden md:block col-span-1 font-label text-foreground/55">{p.year}</span>
+                  <span className="col-span-12 md:col-span-1 text-right font-label opacity-60 group-hover:opacity-100">
+                    Open →
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

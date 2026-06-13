@@ -5,6 +5,8 @@ export type Project = {
   accent: string;
   number: string;
   blurb: string;
+  year?: string;
+  format?: string;
 };
 
 export const featuredWork: Project[] = [
@@ -58,35 +60,185 @@ export const featuredWork: Project[] = [
   },
 ];
 
-export const archive: Project[] = featuredWork;
+export const archive: Project[] = [
+  { number: "01", title: "Caesarstone", category: "Premium Surfaces", format: "Pitch Deck", year: "2025", href: "https://docs.google.com/presentation/d/1gyN-ei1xF3CThNAhg_1HFtL6d7mpR3k2/edit", accent: "var(--accent-orange)", blurb: "Repositioning a premium surfaces brand for Indian luxury interiors." },
+  { number: "02", title: "Amul Pitch", category: "Dairy / FMCG", format: "Strategy Pitch", year: "2025", href: "https://drive.google.com/file/d/118VNnNprA0vfdnY8zd4rYg5rNnJMkJyY/view", accent: "var(--accent-coral)", blurb: "Full strategy pitch for India's most iconic dairy brand." },
+  { number: "03", title: "Amul Campaign Idea", category: "FMCG / Campaign", format: "Campaign Concept", year: "2025", href: "https://drive.google.com/file/d/1elWF1tIm9dli-W4WHqXUph9q7xuUktU8/view", accent: "var(--accent-coral)", blurb: "A culturally rooted campaign system built around Indian memory." },
+  { number: "04", title: "Nuvama Wealth", category: "Wealth Management", format: "Content System", year: "2025", href: "https://drive.google.com/file/d/1EaeVEzyqDq1NTYbl9UO9Of5T_M3ox3WN/view", accent: "var(--accent-purple)", blurb: "A trust-led content engine for ultra-HNI wealth advisory." },
+  { number: "05", title: "Emkay Global", category: "Financial Services", format: "Pitch Deck", year: "2025", href: "https://drive.google.com/file/d/1_nIwhDI1Z-XBNPljW4MFJtUMWl6e22sb/view", accent: "var(--accent-teal)", blurb: "Translating institutional research into retail-grade narrative." },
+  { number: "06", title: "Tamarind Global", category: "Hospitality", format: "Experience Deck", year: "2024", href: "https://drive.google.com/file/d/1KpLGjiQHjgypRKqa4b5kZ2BOeylVwlMw/view", accent: "var(--accent-yellow)", blurb: "Reframing destination management as cinematic editorial." },
+  { number: "07", title: "Daewoo India", category: "Consumer Electronics", format: "Re-entry Pitch", year: "2024", href: "https://docs.google.com/presentation/d/1mB-RZTy5-RGGi22jaZSgaMXED1BHjsyq/edit", accent: "var(--accent-orange)", blurb: "Re-entering a heritage tech brand into the Indian living room." },
+  { number: "08", title: "Ayouthveda", category: "Beauty / Ayurveda", format: "Brand Pitch", year: "2025", href: "https://drive.google.com/file/d/1dsfrWEVDXXer-IRXiM-wELH9J49W7wCs/view", accent: "var(--accent-teal)", blurb: "A modern-Ayurveda beauty positioning rooted in clinical credibility." },
+  { number: "09", title: "Dr Shroff", category: "Healthcare", format: "Brand Deck", year: "2025", href: "https://drive.google.com/file/d/1zFQpQKi2OXxTFF0lt3-hSzsQe3PFu_VP/view", accent: "var(--accent-purple)", blurb: "Strategic positioning for a legacy eye-care institution." },
+  { number: "10", title: "Motofyx", category: "Automotive / Aftermarket", format: "Pitch Deck", year: "2024", href: "https://drive.google.com/file/d/1RCc24gQ90Atl11mrxxN5gR0xfrKvos0o/view", accent: "var(--accent-coral)", blurb: "Reimagining the on-demand car service experience." },
+  { number: "11", title: "Hariom Pipes", category: "Infrastructure / B2B", format: "Investor Pitch", year: "2024", href: "https://drive.google.com/file/d/1vckHNOIWpNHy4jahLAAGlMT15hFgo4df/view", accent: "var(--accent-yellow)", blurb: "Narrative engineering for an industrial steel pipes manufacturer." },
+  { number: "12", title: "Gulshan", category: "Real Estate / Luxury", format: "Brand Pitch", year: "2025", href: "https://drive.google.com/file/d/1N5GH3cfSIxepUHbUaHwbskCRtsNylSVn/view", accent: "var(--accent-orange)", blurb: "Repositioning a real-estate house for the new luxury buyer." },
+  { number: "13", title: "Pressto", category: "Premium Laundry", format: "Strategy Pitch", year: "2024", href: "https://drive.google.com/file/d/1QaKYHxKb0GbKkJtu6C3lrAPofzzyhIOl/view", accent: "var(--accent-teal)", blurb: "Service-design and brand for a Spanish-origin laundry network." },
+  { number: "14", title: "100 Pipers", category: "Spirits / Premium", format: "Campaign Pitch", year: "2025", href: "https://drive.google.com/file/d/1RV_Sod4bgbQdoS8wsUVF4y4fLNC_ARpt/view", accent: "var(--accent-purple)", blurb: "A modern toast to a heritage scotch — culture-led activation." },
+  { number: "15", title: "21 Shots", category: "Beverage / Youth", format: "Brand Launch", year: "2025", href: "https://drive.google.com/file/d/1Q3Kj065P1-TkO8G6Toy-LdTFmuPxXm4E/view", accent: "var(--accent-coral)", blurb: "A challenger-spirit identity built for India's Gen-Z bar." },
+  { number: "16", title: "SAS", category: "Enterprise / SaaS", format: "Strategy Memo", year: "2024", href: "https://drive.google.com/file/d/1oRMchl9X3-oKLaYQCS_X1xkoDFHlL2IO/view", accent: "var(--accent-yellow)", blurb: "Content-led demand engine for an analytics enterprise." },
+  { number: "17", title: "Rainbow Hospitals", category: "Healthcare / Women & Child", format: "Brand Deck", year: "2025", href: "https://drive.google.com/file/d/1rRcPGkeEgvYqgToGHNidqT7roOiFFbUw/view", accent: "var(--accent-teal)", blurb: "A trust-first narrative for a leading paediatric chain." },
+];
 
-export type FolderItem = { title: string; href: string; meta: string };
+export type FolderItem = {
+  title: string;
+  href: string;
+  meta: string;
+  cover?: string;
+  description?: string;
+  accent?: string;
+  count?: string;
+  brand?: string;
+};
 
 export const aiVideos: FolderItem[] = [
-  { title: "Amul Videos", href: "https://drive.google.com/drive/folders/1YZxQkFEBvOL4JEYQF1s21C4FyzXM-l_S", meta: "Brand Films" },
-  { title: "Bark Out Loud", href: "https://drive.google.com/drive/folders/19ufx7zULcBzTEY3f4bbRkvO9nTuBj6K4", meta: "Pet Care / Performance" },
-  { title: "Pitches & Product Videos", href: "https://drive.google.com/drive/folders/1mu1ra7uIXNp_GvyhmLyxhwWYbgNndui1", meta: "Multi-Brand" },
-  { title: "UGC & Product Videos", href: "https://drive.google.com/drive/folders/1mBZlp_BZc_6NXsfxozUeuLGUS5vptlX5", meta: "Creator-led" },
-  { title: "Siddhim School", href: "https://drive.google.com/drive/folders/1tipNKwg-cBMauwE5SbA1avtNo7eadHIn", meta: "Education / Founder" },
+  {
+    title: "Amul Videos",
+    href: "https://drive.google.com/drive/folders/1YZxQkFEBvOL4JEYQF1s21C4FyzXM-l_S",
+    meta: "Brand Films",
+    brand: "Amul",
+    accent: "var(--accent-coral)",
+    cover: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=1400&q=80&auto=format&fit=crop",
+    description: "A library of AI-directed brand films for India's most beloved dairy house — concept, script, shotlist, edit.",
+  },
+  {
+    title: "Bark Out Loud",
+    href: "https://drive.google.com/drive/folders/19ufx7zULcBzTEY3f4bbRkvO9nTuBj6K4",
+    meta: "Pet Care / Performance",
+    brand: "Bark Out Loud",
+    accent: "var(--accent-yellow)",
+    cover: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1400&q=80&auto=format&fit=crop",
+    description: "Performance creative for a challenger pet-care brand — UGC, hooks and product films tuned for paid social.",
+  },
+  {
+    title: "Pitches & Product Videos",
+    href: "https://drive.google.com/drive/folders/1mu1ra7uIXNp_GvyhmLyxhwWYbgNndui1",
+    meta: "Multi-Brand Studio",
+    brand: "Studio",
+    accent: "var(--accent-purple)",
+    cover: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1400&q=80&auto=format&fit=crop",
+    description: "Premium production-studio cuts: pitch films, product reveals and brand sizzles built across categories.",
+  },
+  {
+    title: "UGC & Product Videos",
+    href: "https://drive.google.com/drive/folders/1mBZlp_BZc_6NXsfxozUeuLGUS5vptlX5",
+    meta: "Creator-led / Shorts",
+    brand: "Creator Studio",
+    accent: "var(--accent-orange)",
+    cover: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1400&q=80&auto=format&fit=crop",
+    description: "Creator-grade product films engineered for retention — hook, demo, payoff. Built for Reels and TikTok.",
+  },
+  {
+    title: "Siddhim School",
+    href: "https://drive.google.com/drive/folders/1tipNKwg-cBMauwE5SbA1avtNo7eadHIn",
+    meta: "Education / Founder",
+    brand: "Siddhim",
+    accent: "var(--accent-teal)",
+    cover: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1400&q=80&auto=format&fit=crop",
+    description: "A founder-led content system for an Indian education brand — stories of pedagogy, parents and proof.",
+  },
 ];
 
 export const contentLibrary: FolderItem[] = [
-  { title: "Affiliate", href: "https://drive.google.com/drive/folders/1NiK3veoC2C_MZ9bW_Kj2X78imcLewkXN", meta: "Conversion editorial" },
-  { title: "Crypto", href: "https://drive.google.com/drive/folders/1vTHvyhPI1Wt5OpnMQDa_aFTVHh1DmYVf", meta: "Web3 / DeFi" },
-  { title: "Development", href: "https://drive.google.com/drive/folders/18nZNUhgmKNH8a3r9Th43_VQorfsU7CBz", meta: "Engineering" },
-  { title: "Education", href: "https://drive.google.com/drive/folders/1RRqn-qXSROI6WUSXp8gAnq1KFoPasS4B", meta: "Learning brands" },
-  { title: "Finance", href: "https://drive.google.com/drive/folders/1oTeTZ1tis5OhbEaTE52NHUiPG0vR56NQ", meta: "Wealth / Banking" },
-  { title: "Food", href: "https://drive.google.com/drive/folders/1DedpGIYx6eMpWxF3MKZwfiX5KnCQwoAr", meta: "F&B" },
-  { title: "Miscellaneous", href: "https://drive.google.com/drive/folders/1crtAKJb8UStvhWmnXXY2Ow42FSQMz21i", meta: "Cross-vertical" },
-  { title: "Technical", href: "https://drive.google.com/drive/folders/1KMbYdDG0lu_isC5VG0CqmWpzOzzmPNIV", meta: "Long-form / SaaS" },
+  {
+    title: "Affiliate",
+    href: "https://drive.google.com/drive/folders/1NiK3veoC2C_MZ9bW_Kj2X78imcLewkXN",
+    meta: "Conversion Editorial",
+    accent: "var(--accent-coral)",
+    count: "12 Issues",
+    description: "Performance-marketing playbooks — affiliate funnels, comparison content and conversion editorial.",
+    cover: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=80&auto=format&fit=crop",
+  },
+  {
+    title: "Crypto",
+    href: "https://drive.google.com/drive/folders/1vTHvyhPI1Wt5OpnMQDa_aFTVHh1DmYVf",
+    meta: "Web3 / DeFi",
+    accent: "var(--accent-purple)",
+    count: "9 Issues",
+    description: "Onchain narratives — DeFi explainers, protocol deep-dives and token-launch storytelling.",
+    cover: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1400&q=80&auto=format&fit=crop",
+  },
+  {
+    title: "Development",
+    href: "https://drive.google.com/drive/folders/18nZNUhgmKNH8a3r9Th43_VQorfsU7CBz",
+    meta: "Engineering",
+    accent: "var(--accent-teal)",
+    count: "14 Issues",
+    description: "Developer marketing — engineering blogs, framework explainers and infra documentation.",
+    cover: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1400&q=80&auto=format&fit=crop",
+  },
+  {
+    title: "Education",
+    href: "https://drive.google.com/drive/folders/1RRqn-qXSROI6WUSXp8gAnq1KFoPasS4B",
+    meta: "Learning Brands",
+    accent: "var(--accent-yellow)",
+    count: "11 Issues",
+    description: "Editorial for learning brands — pedagogy, parent psychology and outcome-led storytelling.",
+    cover: "https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=1400&q=80&auto=format&fit=crop",
+  },
+  {
+    title: "Finance",
+    href: "https://drive.google.com/drive/folders/1oTeTZ1tis5OhbEaTE52NHUiPG0vR56NQ",
+    meta: "Wealth / Banking",
+    accent: "var(--accent-orange)",
+    count: "16 Issues",
+    description: "Market explainers, equity research distilled, and trust-led content for wealth advisory.",
+    cover: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1400&q=80&auto=format&fit=crop",
+  },
+  {
+    title: "Food",
+    href: "https://drive.google.com/drive/folders/1DedpGIYx6eMpWxF3MKZwfiX5KnCQwoAr",
+    meta: "F&B / Hospitality",
+    accent: "var(--accent-coral)",
+    count: "8 Issues",
+    description: "Cookbooks, menu poetry and restaurant editorial — food written like it deserves a slow read.",
+    cover: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=80&auto=format&fit=crop",
+  },
+  {
+    title: "Miscellaneous",
+    href: "https://drive.google.com/drive/folders/1crtAKJb8UStvhWmnXXY2Ow42FSQMz21i",
+    meta: "Cross-vertical",
+    accent: "var(--accent-purple)",
+    count: "10 Issues",
+    description: "Cross-category editorial — essays, manifestos and one-off cultural commentary.",
+    cover: "https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=1400&q=80&auto=format&fit=crop",
+  },
+  {
+    title: "Technical",
+    href: "https://drive.google.com/drive/folders/1KMbYdDG0lu_isC5VG0CqmWpzOzzmPNIV",
+    meta: "Long-form / SaaS",
+    accent: "var(--accent-teal)",
+    count: "13 Issues",
+    description: "Long-form technical content for SaaS — architecture, integrations, and engineering thought leadership.",
+    cover: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=80&auto=format&fit=crop",
+  },
 ];
 
-export const brands = [
-  "Amul", "Caesarstone", "VinFast", "Nykaa Man", "Relaxo", "Krisumi",
-  "Wonder Cement", "Microtek", "EuroSchool", "Nuvama", "Emkay Global",
-  "ATS", "Hariom Pipes", "Daewoo", "Motofyx", "Bark Out Loud",
-  "Landmark", "RV Limousine", "Capitol Real Estate", "MSK Real Estate",
-  "Binary Wall", "21 Shots",
+export type Brand = { name: string; category: string; type: string };
+
+export const brands: Brand[] = [
+  { name: "Amul",                 category: "Dairy / FMCG",              type: "Campaign + Films" },
+  { name: "Caesarstone",          category: "Premium Surfaces",          type: "Brand Strategy" },
+  { name: "VinFast",              category: "Automotive / EV",           type: "Launch Content" },
+  { name: "Nykaa Man",            category: "Men's Grooming",            type: "Editorial System" },
+  { name: "Relaxo",               category: "Footwear / FMCG",           type: "Performance Content" },
+  { name: "Krisumi",              category: "Luxury Real Estate",        type: "Brand Narrative" },
+  { name: "Wonder Cement",        category: "Building Materials",        type: "Brand Strategy" },
+  { name: "Microtek",             category: "Consumer Electronics",      type: "Content Engine" },
+  { name: "EuroSchool",           category: "K-12 Education",            type: "Editorial System" },
+  { name: "Nuvama",               category: "Wealth Management",         type: "Trust-led Content" },
+  { name: "Emkay Global",         category: "Financial Services",        type: "Research → Retail" },
+  { name: "ATS",                  category: "Real Estate",               type: "Brand Narrative" },
+  { name: "Hariom Pipes",         category: "Industrial / B2B",          type: "Investor Story" },
+  { name: "Daewoo",               category: "Consumer Electronics",      type: "Re-entry Pitch" },
+  { name: "Motofyx",              category: "Automotive / Aftermarket",  type: "Brand Pitch + Films" },
+  { name: "Bark Out Loud",        category: "Pet Care",                  type: "Performance Films" },
+  { name: "Landmark",             category: "Retail",                    type: "Editorial System" },
+  { name: "RV Limousine",         category: "Luxury Mobility",           type: "Brand Identity" },
+  { name: "Capitol Real Estate",  category: "Real Estate",               type: "Sales Narrative" },
+  { name: "MSK Real Estate",      category: "Real Estate",               type: "Brand Pitch" },
+  { name: "Binary Wall",          category: "Technology / SaaS",         type: "Content System" },
+  { name: "21 Shots",             category: "Beverage / Youth",          type: "Launch Identity" },
 ];
 
 export const HERO_IMAGE = "https://drive.google.com/thumbnail?id=16b2a_vG0ko5xcXTREdrrJKfHxY4JQO9F&sz=w1600";

@@ -236,6 +236,13 @@ function SelectedWork() {
 /* ------------------------------------------------------------------ */
 
 function Archive() {
+  const groups = archive.reduce<Record<string, typeof archive>>((acc, p) => {
+    const y = p.year ?? "—";
+    (acc[y] ||= []).push(p);
+    return acc;
+  }, {});
+  const years = Object.keys(groups).sort().reverse();
+
   return (
     <section id="archive" className="border-b border-[var(--rule)]" style={{ background: "color-mix(in oklab, var(--accent-purple) 4%, var(--background))" }}>
       <div className="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">
@@ -246,35 +253,66 @@ function Archive() {
             Every deck.
             <span className="italic text-foreground/60"> Cataloged.</span>
           </h2>
-          <p className="font-label text-foreground/60 max-w-xs">
-            Open shelves · Pitches, strategy memos, brand systems · Updated continuously
-          </p>
+          <div className="font-label text-foreground/60 max-w-xs space-y-1">
+            <p>The Strategist's Library</p>
+            <p>{archive.length} catalogued · Pitches, memos, brand systems</p>
+            <p>Open shelves · Updated continuously</p>
+          </div>
         </div>
 
-        <div className="mt-14 divide-y divide-[var(--rule)]">
-          {archive.map((p, i) => (
-            <a
-              key={p.title}
-              href={p.href}
-              target="_blank"
-              rel="noreferrer"
-              className="group grid grid-cols-12 items-center gap-4 py-6 md:py-8 transition-colors hover:bg-card"
-            >
-              <span className="col-span-2 md:col-span-1 font-label text-foreground/60">A.{String(i + 1).padStart(2, "0")}</span>
-              <span
-                className="hidden md:block md:col-span-1 h-3 w-3 rounded-full"
-                style={{ background: p.accent }}
-              />
-              <h3 className="col-span-10 md:col-span-5 font-serif text-3xl md:text-5xl leading-none transition-transform group-hover:translate-x-2">
-                {p.title}
-              </h3>
-              <span className="col-span-7 md:col-span-3 font-label text-foreground/70">{p.category}</span>
-              <span className="col-span-5 md:col-span-2 text-right font-label opacity-70 group-hover:opacity-100">
-                Open Deck →
-              </span>
-            </a>
-          ))}
+        {/* Index strip — library card header */}
+        <div className="mt-14 hidden md:grid grid-cols-12 gap-4 border-y border-[var(--rule)] py-3 font-label text-foreground/50">
+          <span className="col-span-1">Call №</span>
+          <span className="col-span-4">Title</span>
+          <span className="col-span-3">Category</span>
+          <span className="col-span-2">Format</span>
+          <span className="col-span-1">Year</span>
+          <span className="col-span-1 text-right">Open</span>
         </div>
+
+        {years.map((year) => (
+          <div key={year} className="mt-12">
+            <div className="mb-4 flex items-baseline gap-6">
+              <span className="font-serif text-6xl md:text-7xl italic text-foreground/15 leading-none">{year}</span>
+              <span className="h-px flex-1 bg-[var(--rule)]" />
+              <span className="font-label text-foreground/50">Shelf · {groups[year].length} deck{groups[year].length > 1 ? "s" : ""}</span>
+            </div>
+
+            <div className="divide-y divide-[var(--rule)]">
+              {groups[year].map((p) => (
+                <a
+                  key={p.title}
+                  href={p.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group relative grid grid-cols-12 items-center gap-4 py-5 md:py-6 transition-colors hover:bg-card"
+                >
+                  <span
+                    aria-hidden
+                    className="absolute left-0 top-0 h-full w-0.5 origin-top scale-y-0 transition-transform duration-300 group-hover:scale-y-100"
+                    style={{ background: p.accent }}
+                  />
+                  <span className="col-span-2 md:col-span-1 font-label text-foreground/60">A.{p.number}</span>
+                  <div className="col-span-10 md:col-span-4 flex items-center gap-3">
+                    <span
+                      className="hidden md:inline-block h-2 w-2 rounded-full"
+                      style={{ background: p.accent }}
+                    />
+                    <h3 className="font-serif text-2xl md:text-4xl leading-none transition-transform group-hover:translate-x-2">
+                      {p.title}
+                    </h3>
+                  </div>
+                  <span className="col-span-7 md:col-span-3 font-label text-foreground/70">{p.category}</span>
+                  <span className="col-span-5 md:col-span-2 font-label text-foreground/55">{p.format}</span>
+                  <span className="hidden md:block col-span-1 font-label text-foreground/55">{p.year}</span>
+                  <span className="col-span-12 md:col-span-1 text-right font-label opacity-60 group-hover:opacity-100">
+                    Open →
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -306,31 +344,51 @@ function AIVideos() {
           assembled with AI as a co-director.
         </p>
 
-        <div className="mt-16 grid gap-px bg-background/10 md:grid-cols-2 lg:grid-cols-3 border border-background/10">
+        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {aiVideos.map((v, i) => (
             <a
               key={v.title}
               href={v.href}
               target="_blank"
               rel="noreferrer"
-              className="group relative block bg-foreground p-8 transition-colors hover:bg-background/5"
-              style={{ minHeight: "260px" }}
+              className="group relative flex flex-col overflow-hidden rounded-sm border border-background/15 bg-background/[0.03] transition-all duration-500 hover:-translate-y-1 hover:border-[var(--accent-yellow)]/60"
             >
-              <div className="flex items-start justify-between font-label text-background/60">
-                <span>Reel {String(i + 1).padStart(2, "0")}</span>
-                <span>{v.meta}</span>
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <img
+                  src={v.cover}
+                  alt={v.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 mix-blend-multiply opacity-60 transition-opacity duration-500 group-hover:opacity-30"
+                  style={{ background: `linear-gradient(180deg, transparent 30%, ${v.accent ?? "var(--accent-yellow)"} 130%)` }}
+                />
+                <div className="absolute left-4 top-4 flex items-center gap-2 font-label text-background">
+                  <span className="rounded-full bg-background/15 px-2 py-1 backdrop-blur-md">Reel {String(i + 1).padStart(2, "0")}</span>
+                </div>
+                <div className="absolute right-4 top-4 font-label text-background/90">
+                  <span className="rounded-full border border-background/25 px-2 py-1 backdrop-blur-md">{v.meta}</span>
+                </div>
+                <div className="absolute left-4 bottom-4 right-4 flex items-end justify-between">
+                  <span
+                    className="rounded-sm px-3 py-1 font-label text-foreground"
+                    style={{ background: v.accent ?? "var(--accent-yellow)" }}
+                  >
+                    {v.brand}
+                  </span>
+                </div>
               </div>
-              <h3 className="mt-16 font-serif text-3xl md:text-4xl leading-tight">
-                {v.title}
-              </h3>
-              <div className="mt-6 flex items-center gap-2 font-label opacity-70 group-hover:opacity-100">
-                Open folder
-                <span className="transition-transform group-hover:translate-x-1">→</span>
+              <div className="flex flex-1 flex-col gap-3 p-6">
+                <h3 className="font-serif text-3xl md:text-4xl leading-tight">{v.title}</h3>
+                <p className="text-sm text-background/65 leading-relaxed">{v.description}</p>
+                <div className="mt-auto flex items-center justify-between pt-4 font-label text-background/70">
+                  <span>Open the reel</span>
+                  <span className="transition-transform group-hover:translate-x-1" style={{ color: v.accent ?? "var(--accent-yellow)" }}>
+                    →
+                  </span>
+                </div>
               </div>
-              <span
-                className="absolute bottom-0 left-0 h-px w-0 transition-all duration-500 group-hover:w-full"
-                style={{ background: "var(--accent-yellow)" }}
-              />
             </a>
           ))}
         </div>
@@ -342,12 +400,6 @@ function AIVideos() {
 /* ------------------------------------------------------------------ */
 /* 5. CONTENT LIBRARY                                                  */
 /* ------------------------------------------------------------------ */
-
-const libraryAccents = [
-  "var(--accent-coral)", "var(--accent-purple)", "var(--accent-teal)",
-  "var(--accent-yellow)", "var(--accent-orange)", "var(--accent-coral)",
-  "var(--accent-purple)", "var(--accent-teal)",
-];
 
 function ContentLibrary() {
   return (
@@ -367,30 +419,76 @@ function ContentLibrary() {
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--rule)] border border-[var(--rule)]">
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {contentLibrary.map((c, i) => {
-            const accent = libraryAccents[i % libraryAccents.length];
+            const accent = c.accent ?? "var(--accent-coral)";
             return (
               <a
                 key={c.title}
                 href={c.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group relative block bg-card p-8 transition-colors hover:bg-background"
-                style={{ minHeight: "300px" }}
+                className="group relative flex flex-col overflow-hidden rounded-sm border border-[var(--rule)] bg-card shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
+                style={{ boxShadow: "0 1px 0 var(--rule)" }}
               >
-                <div className="font-label text-foreground/60 flex items-center justify-between">
-                  <span>Vol. {String(i + 1).padStart(2, "0")}</span>
-                  <span style={{ color: accent }}>●</span>
+                {/* Magazine cover */}
+                <div className="relative aspect-[3/4] overflow-hidden">
+                  <img
+                    src={c.cover}
+                    alt={c.title}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background: `linear-gradient(180deg, color-mix(in oklab, ${accent} 35%, transparent) 0%, color-mix(in oklab, ${accent} 5%, transparent) 35%, rgba(0,0,0,0.55) 100%)`,
+                    }}
+                  />
+
+                  {/* Masthead */}
+                  <div className="absolute inset-x-0 top-0 px-5 pt-5 text-background">
+                    <div className="flex items-baseline justify-between font-label">
+                      <span>The Library</span>
+                      <span>№ {String(i + 1).padStart(2, "0")}</span>
+                    </div>
+                    <div className="mt-1 h-px w-full bg-background/40" />
+                  </div>
+
+                  {/* Cover title */}
+                  <div className="absolute inset-x-0 bottom-0 px-5 pb-5 text-background">
+                    <p className="font-label text-background/85">{c.meta}</p>
+                    <h3 className="mt-2 font-serif text-5xl leading-[0.9] tracking-tight">
+                      {c.title}
+                    </h3>
+                    <p className="mt-2 font-serif italic text-lg text-background/90">articles</p>
+                  </div>
+
+                  {/* Issue band */}
+                  <div
+                    className="absolute right-4 top-16 rotate-90 origin-top-right font-label text-background"
+                    style={{ letterSpacing: "0.3em" }}
+                  >
+                    Issue · Vol I
+                  </div>
                 </div>
-                <h3 className="mt-10 font-serif text-4xl leading-tight">
-                  {c.title}
-                  <span className="italic text-foreground/50"> articles</span>
-                </h3>
-                <p className="mt-3 text-sm text-foreground/65">{c.meta}</p>
-                <div className="absolute bottom-6 left-8 right-8 flex items-center justify-between font-label">
-                  <span className="opacity-70 group-hover:opacity-100">Open folder</span>
-                  <span className="transition-transform group-hover:translate-x-1">→</span>
+
+                {/* Footer strip */}
+                <div className="flex items-center justify-between gap-3 border-t border-[var(--rule)] bg-card p-4 font-label">
+                  <span className="flex items-center gap-2 text-foreground/70">
+                    <span className="inline-block h-2 w-2 rounded-full" style={{ background: accent }} />
+                    {c.count}
+                  </span>
+                  <span className="text-foreground/60 transition-colors group-hover:text-foreground">
+                    Open issue →
+                  </span>
+                </div>
+
+                {/* Tooltip-style description on hover */}
+                <div
+                  className="pointer-events-none absolute inset-x-3 bottom-20 translate-y-2 rounded-sm border border-background/30 bg-foreground/90 p-3 text-xs text-background opacity-0 backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+                >
+                  {c.description}
                 </div>
               </a>
             );
@@ -406,33 +504,66 @@ function ContentLibrary() {
 /* ------------------------------------------------------------------ */
 
 function BrandUniverse() {
-  const rows = [brands.slice(0, 8), brands.slice(8, 15), brands.slice(15)];
   return (
-    <section className="border-b border-[var(--rule)]" style={{ background: "color-mix(in oklab, var(--accent-orange) 5%, var(--background))" }}>
-      <div className="mx-auto max-w-[1500px] px-6 pt-20 md:px-10 md:pt-32">
-        <SectionLabel index="VI" title="The Brand Universe" accent="var(--accent-orange)" />
-        <h2 className="mt-8 font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">
-          Twenty-two rooms.
-          <span className="italic text-foreground/60"> One operator.</span>
-        </h2>
-      </div>
+    <section className="border-b border-[var(--rule)]" style={{ background: "color-mix(in oklab, var(--accent-orange) 4%, var(--background))" }}>
+      <div className="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">
+        <SectionLabel index="VI" title="The Wall of Fame" accent="var(--accent-orange)" />
 
-      <div className="mt-16 space-y-2 overflow-hidden pb-20 md:pb-32">
-        {rows.map((row, r) => (
-          <div key={r} className="overflow-hidden border-y border-[var(--rule)] py-6">
+        <div className="mt-8 grid gap-10 md:grid-cols-12 items-end">
+          <h2 className="md:col-span-8 font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">
+            Twenty-two rooms.
+            <span className="italic text-foreground/60"> One operator.</span>
+          </h2>
+          <p className="md:col-span-4 text-foreground/70">
+            A monochrome roll-call of the brands that trusted the system —
+            categories, formats, and the work shipped for each.
+          </p>
+        </div>
+
+        <div className="mt-14 border-t border-l border-[var(--rule)] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+          {brands.map((b, i) => (
             <div
-              className="marquee-track flex w-max items-center gap-16 whitespace-nowrap"
-              style={{ animationDirection: r % 2 ? "reverse" : "normal", animationDuration: `${50 + r * 8}s` }}
+              key={b.name}
+              className="group relative border-r border-b border-[var(--rule)] aspect-[5/3] overflow-hidden bg-card"
             >
-              {[...row, ...row, ...row].map((b, i) => (
-                <span key={`${r}-${i}`} className="flex items-center gap-16 font-serif italic text-5xl md:text-7xl text-foreground/85">
-                  {b}
-                  <span className="text-[var(--accent-orange)] not-italic">✦</span>
+              {/* Wordmark — quiet, monochrome */}
+              <div className="absolute inset-0 flex items-center justify-center p-6 transition-all duration-500 group-hover:opacity-0 group-hover:scale-95">
+                <span className="font-serif text-3xl md:text-4xl text-foreground/80 tracking-tight text-center">
+                  {b.name}
                 </span>
-              ))}
+              </div>
+
+              {/* Plaque number */}
+              <span className="absolute left-4 top-3 font-label text-foreground/35">
+                № {String(i + 1).padStart(2, "0")}
+              </span>
+
+              {/* Hover reveal — credit plaque */}
+              <div
+                className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0"
+                style={{ background: "color-mix(in oklab, var(--accent-orange) 10%, var(--card))" }}
+              >
+                <span className="font-label text-foreground/55">{b.type}</span>
+                <h3 className="mt-2 font-serif text-3xl md:text-4xl leading-tight">
+                  {b.name}
+                </h3>
+                <span className="mt-1 font-label text-foreground/70">{b.category}</span>
+                <span
+                  className="mt-4 inline-block h-0.5 w-10"
+                  style={{ background: "var(--accent-orange)" }}
+                />
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-2 font-label text-foreground/55">
+          <span>{brands.length} brands · 11 categories</span>
+          <span className="hidden md:inline">·</span>
+          <span>Strategy · Editorial · Film · Founder Brand</span>
+          <span className="hidden md:inline">·</span>
+          <span>Selected references available on request</span>
+        </div>
       </div>
     </section>
   );

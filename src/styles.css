@@ -178,3 +178,25 @@
 @utility editorial-rule {
   border-top: 1px solid var(--rule);
 }
+
+/* ------------------------------------------------------------------ */
+/* Dark-mode legibility — keep overlay text + inverted strips readable */
+/* ------------------------------------------------------------------ */
+.dark [class*="text-background"] { color: rgb(255 255 255); }
+.dark .text-background\/90 { color: rgb(255 255 255 / 0.9); }
+.dark .text-background\/85 { color: rgb(255 255 255 / 0.85); }
+.dark .text-background\/80 { color: rgb(255 255 255 / 0.8); }
+.dark .text-background\/70 { color: rgb(255 255 255 / 0.7); }
+.dark .text-background\/65 { color: rgb(255 255 255 / 0.65); }
+.dark .text-background\/55 { color: rgb(255 255 255 / 0.55); }
+
+.dark .bg-background\/40 { background-color: rgb(255 255 255 / 0.18); }
+.dark .bg-background\/20 { background-color: rgb(255 255 255 / 0.14); }
+.dark .bg-background\/15 { background-color: rgb(255 255 255 / 0.12); }
+.dark .border-background\/30,
+.dark .border-background\/25,
+.dark .border-background\/15 { border-color: rgb(255 255 255 / 0.22); }
+
+/* Inverted "feature" strips (e.g. AI Videos) should stay dark in dark mode */
+.dark .ink-flip { background: var(--card) !important; color: var(--foreground) !important; }
+.dark .ink-flip .bg-background\/\[0\.03\] { background-color: rgb(255 255 255 / 0.04); }

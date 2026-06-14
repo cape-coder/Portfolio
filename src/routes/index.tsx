@@ -364,7 +364,7 @@ function Archive() {
 
 function AIVideos() {
   return (
-    <section id="films" className="border-b border-[var(--rule)] bg-foreground text-background">
+    <section id="films" className="ink-flip border-b border-[var(--rule)] bg-foreground text-background">
       <div className="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">
         <div className="flex items-center gap-4 font-label text-background/70">
           <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: "var(--accent-yellow)" }} />

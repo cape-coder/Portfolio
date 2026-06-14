@@ -566,10 +566,10 @@ function BrandTile({ brand: b, index: i }: { brand: Brand; index: number }) {
             alt={`${b.name} logo`}
             loading="lazy"
             onError={() => setImgFailed(true)}
-            className="max-h-12 md:max-h-16 max-w-[70%] object-contain grayscale opacity-80 transition-all duration-500 group-hover:opacity-100"
+            className="max-h-12 md:max-h-16 max-w-[70%] object-contain grayscale opacity-80 transition-all duration-500 group-hover:opacity-100 dark:invert dark:brightness-200 dark:contrast-200"
           />
         ) : (
-          <span className="font-serif text-3xl md:text-4xl text-foreground/80 tracking-tight text-center">
+          <span className="font-serif text-3xl md:text-4xl text-foreground tracking-tight text-center">
             {b.name}
           </span>
         )}

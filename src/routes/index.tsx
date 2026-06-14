@@ -94,6 +94,41 @@ function Masthead() {
 /* ------------------------------------------------------------------ */
 
 function Hero() {
+  return HeroImpl();
+}
+
+function EditorsNote() {
+  return (
+    <section
+      className="border-b border-[var(--rule)]"
+      style={{
+        background:
+          "linear-gradient(180deg, color-mix(in oklab, var(--accent-yellow) 10%, transparent) 0%, transparent 100%)",
+      }}
+    >
+      <div className="mx-auto max-w-[1500px] px-6 py-10 md:px-10 md:py-14 grid gap-8 md:grid-cols-12 items-start">
+        <div className="md:col-span-3 font-label text-foreground/60 flex items-center gap-3">
+          <span
+            className="inline-block h-1.5 w-1.5 rounded-full"
+            style={{ backgroundColor: "var(--accent-yellow)" }}
+          />
+          A note from the editor
+        </div>
+        <div className="md:col-span-9">
+          <p className="font-serif text-2xl md:text-4xl leading-[1.2]">
+            <span className="italic text-foreground/60">Welcome to Issue 01.</span> What follows
+            isn't a portfolio — it's a working catalog of strategy, editorial and AI film
+            assembled across six years and twenty-plus brands.{" "}
+            <span style={{ color: "var(--accent-yellow)" }}>Read it like a magazine.</span>
+          </p>
+          <p className="mt-4 font-label text-foreground/60">— Harsh Mishra, Editor</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HeroImpl() {
   return (
     <section className="relative border-b border-[var(--rule)]">
       <div className="mx-auto grid max-w-[1500px] gap-10 px-6 pt-12 pb-20 md:grid-cols-12 md:gap-6 md:px-10 md:pt-20 md:pb-32">

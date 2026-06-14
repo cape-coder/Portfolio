@@ -51,9 +51,9 @@
   --color-accent-yellow: var(--accent-yellow);
   --color-accent-teal: var(--accent-teal);
   --color-rule: var(--rule);
-  --font-serif: "Instrument Serif", "PP Editorial New", Canela, ui-serif, Georgia, serif;
-  --font-sans: "Switzer", "Neue Montreal", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "General Sans", "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Fraunces", "PP Editorial New", ui-serif, Georgia, serif;
+  --font-sans: "Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
@@ -154,7 +154,8 @@
 
   h1, h2, h3, .font-serif {
     font-family: var(--font-serif);
-    font-feature-settings: "liga", "dlig";
+    font-feature-settings: "ss01", "liga", "dlig";
+    font-variation-settings: "opsz" 96, "SOFT" 30;
     letter-spacing: -0.01em;
   }
 

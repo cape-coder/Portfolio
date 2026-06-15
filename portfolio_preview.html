@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harsh Mishra: Content Marketing & Strategy Portfolio</title>
+  <meta name="description" content="Building systems that earn attention. A curated portfolio of work, archives, AI films and brand systems by marketing strategist Harsh Mishra.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'ui-serif', 'Georgia', 'serif'],
+            sans: ['Bricolage Grotesque', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base theme config mapping oklch colors in css vars */
+    :root {
+      --radius: 0.5rem;
+      --background: #f4f4f3;
+      --foreground: #222222;
+      --card: #faf9f6;
+      --rule: rgba(34, 34, 34, 0.14);
+      
+      /* Premium Accents */
+      --accent-orange: oklch(0.68 0.22 45); /* Luxury Amber Orange */
+      --accent-coral: oklch(0.62 0.19 22);  /* Editorial Terracotta Coral */
+      --accent-purple: oklch(0.48 0.17 312); /* Rich Royal Purple */
+      --accent-yellow: oklch(0.78 0.13 85);  /* Warm Editorial Gold */
+      --accent-teal: oklch(0.48 0.12 172);   /* Deep Forest Teal */
+    }
+
+    .dark {
+      --background: #0f0f0f;
+      --foreground: #f7f7f7;
+      --card: #181818;
+      --rule: rgba(255, 255, 255, 0.14);
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-feature-settings: "ss01", "ss02", "cv11";
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    h1, h2, h3, .font-serif-custom {
+      font-family: 'Fraunces', serif;
+      font-feature-settings: "ss01", "liga", "dlig";
+      font-variation-settings: "opsz" 96, "SOFT" 30;
+      letter-spacing: -0.01em;
+    }
+
+    .font-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* Custom Sleek Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--background);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--rule);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--foreground);
+    }
+
+    /* Scroll-Driven Reveal Transitions */
+    .reveal-init {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.0s cubic-bezier(0.16, 1, 0.3, 1), transform 1.0s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+    .reveal-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Native Dialog Animation Hooks */
+    @keyframes dialog-open {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    @keyframes dialog-backdrop {
+      from {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+      }
+      to {
+        opacity: 1;
+        backdrop-filter: blur(12px);
+      }
+    }
+
+    dialog[open] {
+      animation: dialog-open 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    dialog[open]::backdrop {
+      background-color: rgba(0, 0, 0, 0.45);
+      animation: dialog-backdrop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .dark dialog[open]::backdrop {
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    /* Marquee Animation */
+    .marquee-track {
+      animation: marquee 45s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Paper Noise Overlay */
+    .paper-texture {
+      position: relative;
+    }
+    .paper-texture::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.015;
+      z-index: 9999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+    .dark .paper-texture::after {
+      opacity: 0.025;
+    }
+
+    /* Accent borders and colors */
+    .border-rule { border-color: var(--rule); }
+    .bg-card-custom { background-color: var(--card); }
+  </style>
+</head>
+<body class="font-sans paper-texture selection:bg-[#222222] selection:text-white dark:selection:bg-white dark:selection:text-black">
+
+  <!-- Header / Masthead -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-opacity-70 border-b border-rule" style="background-color: color-mix(in oklab, var(--background) 70%, transparent)">
+    <div class="mx-auto flex max-w-[1500px] items-center justify-between px-6 py-4 md:px-10">
+      <div class="flex items-baseline gap-3">
+        <span class="font-serif text-2xl italic leading-none">Harsh.</span>
+      </div>
+      <nav class="hidden gap-7 font-label text-foreground/70 md:flex">
+        <a href="#work" class="hover:text-current transition-colors">Work</a>
+        <a href="#archive" class="hover:text-current transition-colors">Archive</a>
+        <a href="#films" class="hover:text-current transition-colors">Films</a>
+        <a href="#library" class="hover:text-current transition-colors">Library</a>
+        <a href="#systems" class="hover:text-current transition-colors">Systems</a>
+        <a href="#contact" class="hover:text-current transition-colors">Contact</a>
+      </nav>
+      <button
+        onclick="toggleTheme()"
+        class="font-label rounded-full border border-rule px-4 py-1.5 hover:bg-current hover:text-white transition-colors"
+        id="theme-btn"
+        aria-label="Toggle theme"
+      >
+        ☾ Dark
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative border-b border-rule">
+    <div class="mx-auto grid max-w-[1500px] gap-10 px-6 pt-12 pb-20 md:grid-cols-12 md:gap-6 md:px-10 md:pt-20 md:pb-32">
+      <div class="md:col-span-7 flex flex-col justify-between">
+
+        <div class="mt-10 md:mt-0 reveal-init">
+          <h1 class="font-serif leading-[0.86] tracking-[-0.02em] text-[18vw] md:text-[11.5rem]">
+            HARSH
+            <br />
+            <span class="italic" style="color: var(--accent-orange)">Mishra</span>
+          </h1>
+
+          <div class="mt-10 grid gap-2 font-serif text-2xl md:text-3xl leading-snug max-w-xl">
+            <p>Marketing Strategist.</p>
+            <p class="italic text-foreground/70 opacity-80">Content Systems Designer.</p>
+            <p>AI Storytelling Specialist.</p>
+          </div>
+
+          <p class="mt-10 max-w-md text-lg opacity-70">
+            Building systems that earn attention, for the brands people remember, and the founders they follow.
+          </p>
+
+          <div class="mt-10 flex flex-wrap gap-3 font-label">
+            <a href="#work" class="rounded-full bg-[#222222] text-white dark:bg-[#faf9f6] dark:text-[#222222] px-6 py-3.5 hover:opacity-90 transition-opacity">
+              Begin reading →
+            </a>
+            <a href="#contact" class="rounded-full border border-rule px-6 py-3.5 hover:bg-[#222222] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+              Commission a project
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 relative">
+        <div class="sticky top-28 aspect-[4/5] w-full overflow-hidden rounded-sm bg-card-custom border border-rule shadow-lg">
+          <img
+            src="hero.jpg"
+            alt="Harsh Mishra"
+            class="h-full w-full object-cover filter grayscale contrast-125 transition-transform duration-1000 hover:scale-105"
+            loading="eager"
+          />
+          <div class="absolute left-3 top-3 font-label text-white mix-blend-difference">
+            PLATE 001 · PORTRAIT
+          </div>
+          <div class="absolute bottom-3 right-3 font-label text-white mix-blend-difference">
+            ©MMXXVI
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ticker -->
+    <div class="overflow-hidden border-t border-rule py-4">
+      <div class="marquee-track flex w-max gap-12 font-serif text-2xl md:text-3xl italic whitespace-nowrap">
+        <div class="flex items-center gap-12">
+          <span>Strategy <span style="color: var(--accent-orange)">✦</span></span>
+          <span>Editorial <span style="color: var(--accent-orange)">✦</span></span>
+          <span>AI Film <span style="color: var(--accent-orange)">✦</span></span>
+          <span>Founder Brand <span style="color: var(--accent-orange)">✦</span></span>
+          <span>GEO <span style="color: var(--accent-orange)">✦</span></span>
+          <span>Systems Design <span style="color: var(--accent-orange)">✦</span></span>
+          <span>Narrative <span style="color: var(--accent-orange)">✦</span></span>
+        </div>
+        <div class="flex items-center gap-12">
+          <span>Strategy <span style="color: var(--accent-orange)">✦</span></span>
+          <span>Editorial <span style="color: var(--accent-orange)">✦</span></span>
+          <span>AI Film <span style="color: var(--accent-orange)">✦</span></span>
+          <span>Founder Brand <span style="color: var(--accent-orange)">✦</span></span>
+          <span>GEO <span style="color: var(--accent-orange)">✦</span></span>
+          <span>Systems Design <span style="color: var(--accent-orange)">✦</span></span>
+          <span>Narrative <span style="color: var(--accent-orange)">✦</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter II: About -->
+  <section id="about" class="border-b border-rule">
+    <div class="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32 reveal-init">
+      <div class="flex items-center gap-4 font-label text-foreground/70 mb-8">
+        <span class="inline-block h-1.5 w-1.5 rounded-full" style="background-color: var(--accent-yellow)"></span>
+        <span>Chapter II</span>
+        <span class="h-px flex-1 border-t border-rule"></span>
+        <span>The Operator</span>
+      </div>
+
+      <div class="mt-12 grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-2 font-label text-foreground/60">
+          A note from the editor
+        </div>
+        <div class="md:col-span-7">
+          <p class="font-serif text-3xl md:text-5xl leading-[1.1]">
+            <span class="italic opacity-60">I'm</span> Harsh, a marketing strategist who treats content like infrastructure. I design the system, write the cornerstone, and stay long enough to <span style="color: var(--accent-yellow)">see it compound.</span>
+          </p>
+          <p class="mt-8 max-w-xl text-lg opacity-75">
+            Over six years, I've sat between the founder's keyboard and the brand's audience for category leaders in surfaces, dairy, wealth, automotive, education and SaaS. I don't believe in single-channel wins. I build the engine, then I tune it.
+          </p>
+        </div>
+        <div class="md:col-span-3 border-l border-rule pl-6">
+          <p class="font-label text-foreground/60 mb-4">Disciplines</p>
+          <ul class="space-y-2 font-serif text-xl italic opacity-85">
+            <li>Brand &amp; positioning</li>
+            <li>Editorial systems</li>
+            <li>AI film direction</li>
+            <li>GEO &amp; entity SEO</li>
+            <li>Founder-led growth</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-20 grid grid-cols-2 md:grid-cols-5 gap-px bg-rule border border-rule" id="stats-grid">
+        <!-- populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter III: Selected Work -->
+  <section id="work" class="border-b border-rule">
+    <div class="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">
+      <!-- Section label -->
+      <div class="flex items-center gap-4 font-label text-foreground/70 mb-8">
+        <span class="inline-block h-1.5 w-1.5 rounded-full" style="background-color: var(--accent-coral)"></span>
+        <span>Chapter III</span>
+        <span class="h-px flex-1 border-t border-rule"></span>
+        <span>Selected Work</span>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-12 reveal-init">
+        <h2 class="md:col-span-7 font-serif text-5xl md:text-7xl leading-[0.95] tracking-tight">
+          Six rooms.
+          <br />
+          <span class="italic opacity-60">Six different ways</span>
+          <br />
+          to earn a minute of attention.
+        </h2>
+        <p class="md:col-span-4 md:col-start-9 self-end opacity-70 text-lg max-w-sm">
+          A featured slate from this year's strategy work: decks, campaigns and content systems shipped for category leaders.
+        </p>
+      </div>
+
+      <!-- Category Filtering Bar -->
+      <div class="mt-12 flex flex-wrap gap-2 border-b border-rule pb-6 font-label reveal-init" id="work-filters">
+        <!-- populated dynamically -->
+      </div>
+
+      <!-- Selected work Grid -->
+      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" id="work-grid">
+        <!-- populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter IV: The Archive -->
+  <section id="archive" class="border-b border-rule" style="background: color-mix(in oklab, var(--accent-purple) 4%, var(--background))">
+    <div class="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32">
+      <div class="flex items-center gap-4 font-label text-foreground/70 mb-8">
+        <span class="inline-block h-1.5 w-1.5 rounded-full" style="background-color: var(--accent-purple)"></span>
+        <span>Chapter IV</span>
+        <span class="h-px flex-1 border-t border-rule"></span>
+        <span>The Archive</span>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between reveal-init">
+        <h2 class="font-serif text-5xl md:text-7xl leading-[0.95] max-w-2xl">
+          Every deck.
+          <span class="italic opacity-60"> Cataloged.</span>
+        </h2>
+        <div class="font-label text-foreground/60 max-w-xs space-y-1">
+          <p>The Strategist's Library</p>
+          <p id="archive-count-label">17 catalogued · Pitches, memos, brand systems</p>
+          <p>Open shelves · Updated continuously</p>
+        </div>
+      </div>
+
+      <!-- Archive Filter Bar -->
+      <div class="mt-12 flex flex-wrap gap-2 border-b border-rule pb-6 font-label reveal-init" id="archive-filters">
+        <!-- populated dynamically -->
+      </div>
+
+      <!-- Plate Grid -->
+      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="archive-grid">
+        <!-- populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter V: AI Videos -->
+  <section id="films" class="border-b border-rule bg-[#222222] text-[#faf9f6] dark:bg-card dark:text-foreground">
+    <div class="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32 reveal-init">
+      <div class="flex items-center gap-4 font-label opacity-70">
+        <span class="inline-block h-1.5 w-1.5 rounded-full" style="background-color: var(--accent-yellow)"></span>
+        <span>Chapter V</span>
+        <span class="h-px flex-1 bg-white/20"></span>
+        <span>AI Videos &amp; Scripts</span>
+      </div>
+
+      <h2 class="mt-10 font-serif text-6xl md:text-[8rem] leading-[0.9] tracking-tight">
+        AI VIDEOS
+        <br />
+        <span class="italic text-[#8a8a8a]" style="color: var(--accent-yellow)">&amp; scripts</span>
+      </h2>
+
+      <p class="mt-8 max-w-xl opacity-70 text-lg">
+        Generative film systems built for brands: concept, script, shotlist, and edit assembled with AI as a co-director.
+      </p>
+
+      <div class="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="ai-videos-grid">
+        <!-- populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter VI: Content Library -->
+  <section id="library" class="border-b border-rule">
+    <div class="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32 reveal-init">
+      <div class="flex items-center gap-4 font-label text-foreground/70 mb-8">
+        <span class="inline-block h-1.5 w-1.5 rounded-full" style="background-color: var(--accent-teal)"></span>
+        <span>Chapter VI</span>
+        <span class="h-px flex-1 border-t border-rule"></span>
+        <span>The Content Library</span>
+      </div>
+
+      <div class="mt-8 grid gap-10 md:grid-cols-12 items-end">
+        <h2 class="md:col-span-8 font-serif text-5xl md:text-7xl leading-[0.95]">
+          Eighty articles.
+          <br />
+          <span class="italic opacity-60">Eight verticals.</span>
+        </h2>
+        <p class="md:col-span-4 opacity-75">
+          Editorial covers, each opening into a working catalog. Long-form, short-form, ghostwritten, ranked.
+        </p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="library-grid">
+        <!-- populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter VII: Brand Universe -->
+  <section class="border-b border-rule" style="background: color-mix(in oklab, var(--accent-orange) 4%, var(--background))">
+    <div class="mx-auto max-w-[1500px] px-6 py-20 md:px-10 md:py-32 reveal-init">
+      <div class="flex items-center gap-4 font-label text-foreground/70 mb-8">
+        <span class="inline-block h-1.5 w-1.5 rounded-full" style="background-color: var(--accent-orange)"></span>
+        <span>Chapter VII</span>
+        <span class="h-px flex-1 border-t border-rule"></span>
+        <span>The Wall of Fame</span>
+      </div>
+
+      <div class="mt-8 grid gap-10 md:grid-cols-12 items-end">
+        <h2 class="md:col-span-8 font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">
+          Twenty-two rooms.
+          <span class="italic opacity-60"> One operator.</span>
+        </h2>
+        <p class="md:col-span-4 opacity-75">
+          A monochrome roll-call of the brands that trusted the system: categories, formats, and the work shipped for each.
+        </p>
+      </div>
+
+      <div class="mt-14 border-t border-l border-rule grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" id="brand-grid">
+        <!-- populated dynamically -->
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-2 font-label text-foreground/55 opacity-70">
+        <span id="brand-count-label">22 brands · 11 categories</span>
+        <span class="hidden md:inline">·</span>
+        <span>Strategy · Editorial · Film · Founder Brand</span>
+        <span class="hidden md:inline">·</span>
+        <span>Selected references available on request</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter VIII: Systems -->
+  <section id="systems" class="border-b border-rule">
+    <div class="mx-auto max-w-[1500px] px-6 pt-20 md:px-10 md:pt-32 reveal-init">
+      <div class="flex items-center gap-4 font-label text-foreground/70 mb-8">
+        <span class="inline-block h-1.5 w-1.5 rounded-full" style="background-color: var(--accent-coral)"></span>
+        <span>Chapter VIII</span>
+        <span class="h-px flex-1 border-t border-rule"></span>
+        <span>The Systems</span>
+      </div>
+      <h2 class="mt-8 font-serif text-5xl md:text-7xl leading-[0.95] max-w-3xl">
+        Not retainers.
+        <br />
+        <span class="italic opacity-60">Operating systems</span> for attention.
+      </h2>
+    </div>
+
+    <div class="mt-12" id="systems-container">
+      <!-- populated dynamically -->
+    </div>
+  </section>
+
+  <!-- Chapter IX: Contact -->
+  <section id="contact" class="relative overflow-hidden" style="background: radial-gradient(60% 60% at 20% 20%, color-mix(in oklab, var(--accent-orange) 22%, transparent) 0%, transparent 60%), radial-gradient(60% 60% at 80% 80%, color-mix(in oklab, var(--accent-purple) 22%, transparent) 0%, transparent 60%), var(--background)">
+    <div class="mx-auto max-w-[1500px] px-6 py-24 md:px-10 md:py-40 grid gap-12 md:grid-cols-12 items-center reveal-init">
+      <div class="md:col-span-7">
+        <div class="flex items-center gap-4 font-label text-foreground/70 mb-8">
+          <span class="inline-block h-1.5 w-1.5 rounded-full" style="background-color: var(--accent-orange)"></span>
+          <span>Chapter IX</span>
+          <span class="h-px flex-1 border-t border-rule"></span>
+          <span>The Final Spread</span>
+        </div>
+        <h2 class="mt-10 font-serif text-6xl md:text-[7.5rem] leading-[0.9] tracking-tight">
+          Let's build
+          <br />
+          <span class="italic">something</span>
+          <br />
+          people <span style="color: var(--accent-orange)">remember.</span>
+        </h2>
+        <p class="mt-10 font-serif italic text-2xl md:text-3xl opacity-75 max-w-xl">
+          "I don't build content.
+          <br />
+          I build systems that earn attention."
+        </p>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="rounded-2xl border border-rule bg-card-custom/60 backdrop-blur-xl p-8 md:p-10 shadow-2xl">
+          <p class="font-label text-foreground/60 mb-6">Direct correspondence</p>
+
+          <button onclick="copyToClipboard('harsh200108@gmail.com', 'email-copy-text')" class="group flex w-full items-baseline justify-between gap-4 border-b border-rule pb-3 text-left focus:outline-none mb-6 cursor-pointer">
+            <span class="font-label text-foreground/60">Email</span>
+            <span class="font-serif text-xl md:text-2xl truncate group-hover:text-[var(--accent-orange)] transition-colors">harsh200108@gmail.com</span>
+            <span class="font-label opacity-0 group-hover:opacity-100 transition-opacity" id="email-copy-text">Copy ⧉</span>
+          </button>
+
+          <button onclick="copyToClipboard('+91 8650849271', 'phone-copy-text')" class="group flex w-full items-baseline justify-between gap-4 border-b border-rule pb-3 text-left focus:outline-none mb-8 cursor-pointer">
+            <span class="font-label text-foreground/60">Phone</span>
+            <span class="font-serif text-xl md:text-2xl truncate group-hover:text-[var(--accent-orange)] transition-colors">+91 8650849271</span>
+            <span class="font-label opacity-0 group-hover:opacity-100 transition-opacity" id="phone-copy-text">Copy ⧉</span>
+          </button>
+
+          <div class="flex flex-wrap gap-3 font-label">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfvxAe8LCspqpUdAhX4bpUIDDxfeClpVVPFgISBub0n7hYDgg/viewform?usp=sharing&ouid=109959568430092577015" target="_blank" class="rounded-full bg-[#222222] text-white dark:bg-[#faf9f6] dark:text-[#222222] px-6 py-3 hover:opacity-90 transition-opacity">
+              Start a project ↗
+            </a>
+            <a href="https://www.linkedin.com" target="_blank" class="rounded-full border border-rule px-6 py-3 hover:bg-[#222222] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+              LinkedIn ↗
+            </a>
+          </div>
+
+          <div class="mt-10 font-label text-foreground/60">
+            <p class="opacity-45">Based</p>
+            <p class="mt-1 text-foreground">India · Remote-first</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Colophon -->
+  <footer class="border-t border-rule" style="background-color: var(--background)">
+    <div class="mx-auto max-w-[1500px] px-6 md:px-10 py-10 grid gap-6 md:grid-cols-3 font-label text-foreground/60">
+      <p>© MMXXVI, Harsh Mishra.</p>
+      <p class="md:text-center">Set in Instrument Serif &amp; Switzer.</p>
+      <p class="md:text-right">Content Marketing &amp; Strategy Portfolio.</p>
+    </div>
+  </footer>
+
+  <!-- Case Study Dialog Modal -->
+  <dialog id="case-study-modal" class="m-auto w-full max-w-4xl rounded-2xl border border-rule shadow-2xl overflow-hidden focus:outline-none p-0 bg-card-custom">
+    <!-- Populated dynamically -->
+  </dialog>
+
+  <!-- Project & Archive Database -->
+  <script>
+    const featuredWork = [
+      {
+        number: "01",
+        title: "Caesarstone",
+        category: "Brand Strategy / Pitch Deck",
+        href: "https://docs.google.com/presentation/d/1gyN-ei1xF3CThNAhg_1HFtL6d7mpR3k2/edit",
+        accent: "var(--accent-orange)",
+        blurb: "Repositioning a premium surfaces brand for the Indian luxury interiors market.",
+        cover: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=80&auto=format&fit=crop",
+        details: {
+          challenge: "Caesarstone, a global pioneer in engineered quartz surfaces, needed to capture the ultra-premium luxury segment in India, which was historically dominated by high-maintenance natural Italian marble.",
+          strategy: "Repositioned quartz not as a synthetic marble alternative, but as a 'Curated Designer Canvas'. We developed a high-concept narrative for architects and interior designers, framing the stone as a medium for bespoke artistic expression.",
+          outcome: "Designed a bespoke B2B strategy and outreach deck that shifted the conversation from product specifications to architectural romance. The system was deployed for exclusive architect roundtables, establishing a strong luxury design footprint in metro hubs.",
+          stats: [
+            { value: "20+", label: "Top Architect Partners" },
+            { value: "35%", label: "Pitch Win-Rate Increase" },
+            { value: "Vol. 1", label: "Luxury Collection launched" }
+          ]
+        }
+      },
+      {
+        number: "02",
+        title: "Amul",
+        category: "Campaign Idea",
+        href: "https://drive.google.com/file/d/1elWF1tIm9dli-W4WHqXUph9q7xuUktU8/view",
+        accent: "var(--accent-coral)",
+        blurb: "A culturally rooted campaign system for India's most iconic dairy brand.",
+        cover: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=1400&q=80&auto=format&fit=crop",
+        details: {
+          challenge: "Amul, India's legendary dairy co-operative, wanted to launch an emotionally resonant, culturally rooted campaign system that connects their heritage products with Gen-Z and millennial consumers.",
+          strategy: "Leveraged the concept of 'Indian Shared Memory'. We crafted a multi-channel narrative structure matching retro illustration design aesthetics with witty, nostalgic copywriting that celebrates childhood milk-bar memories.",
+          outcome: "Created a comprehensive campaign playbook outlining dynamic digital content, physical touchpoint designs, and localized storytelling frameworks that successfully bridges the generation gap.",
+          stats: [
+            { value: "45%", label: "Est. Gen-Z Engagement Lift" },
+            { value: "8+", label: "Festive Campaign concepts" },
+            { value: "1.2B", label: "Brand impressions target" }
+          ]
+        }
+      },
+      {
+        number: "03",
+        title: "Nuvama Wealth",
+        category: "Wealth / Content System",
+        href: "https://drive.google.com/file/d/1EaeVEzyqDq1NTYbl9UO9Of5T_M3ox3WN/view",
+        accent: "var(--accent-purple)",
+        blurb: "A trust-led content engine for ultra-HNI wealth advisory.",
+        cover: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1400&q=80&auto=format&fit=crop",
+        details: {
+          challenge: "In the crowded wealth management space, ultra-high-net-worth individuals (UHNIs) are fatigued by standard corporate graphs, performance charts, and generic investment jargon.",
+          strategy: "Designed a trust-led content engine. We transformed complex economic analyses and wealth strategies into high-concept editorial narratives, positioning advisory as 'Legacy Architecture' and long-term stewardship.",
+          outcome: "Built a content calendar and editorial system that repositioned wealth managers as cultural and intellectual stewards, creating a steady stream of highly shared thought leadership insights.",
+          stats: [
+            { value: "3.5×", label: "LinkedIn Traffic Growth" },
+            { value: "4.2M+", label: "Thought Leadership reach" },
+            { value: "28%", label: "Direct-inbound lead lift" }
+          ]
+        }
+      },
+      {
+        number: "04",
+        title: "Emkay Global",
+        category: "Financial Services / Pitch",
+        href: "https://drive.google.com/file/d/1_nIwhDI1Z-XBNPljW4MFJtUMWl6e22sb/view",
+        accent: "var(--accent-teal)",
+        blurb: "Translating institutional research into retail-grade narrative.",
+        cover: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1400&q=80&auto=format&fit=crop",
+        details: {
+          challenge: "Emkay Global possessed world-class institutional financial research, but the retail investment market found these dense reports impenetrable and dry.",
+          strategy: "Translated complex institutional-grade financial intelligence into a retail-friendly narrative system. We designed an editorial structure called 'The Analyst's Notebook' using visual-first storytelling and conversational analogies.",
+          outcome: "Launched a retail investor communications template and narrative structure that demystifies market movements and macroeconomics, boosting retail client trust and loyalty.",
+          stats: [
+            { value: "60K+", label: "Retail Subscriber growth" },
+            { value: "50%", label: "Reader Retention Increase" },
+            { value: "14+", label: "Financial reports redesigned" }
+          ]
+        }
+      },
+      {
+        number: "05",
+        title: "Tamarind Global",
+        category: "Hospitality / Experience",
+        href: "https://drive.google.com/file/d/1KpLGjiQHjgypRKqa4b5kZ2BOeylVwlMw/view",
+        accent: "var(--accent-yellow)",
+        blurb: "Reframing destination management as cinematic editorial.",
+        cover: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1400&q=80&auto=format&fit=crop",
+        details: {
+          challenge: "Tamarind Global, a leader in Destination Management and luxury events, needed to elevate their sales presentations to reflect the cinematic luxury of the weddings and experiences they curate.",
+          strategy: "Reframed destination event planning as high-end cinematic editorial. Instead of listing hotel bookings and logistics, we pitched experiences as 'Acts' in a personalized film, complete with mood boards, narrative arcs, and immersive sensory descriptions.",
+          outcome: "Developed a luxury pitch-deck framework that captured major destination weddings and corporate retreats, converting transactional proposals into emotional creative pitches.",
+          stats: [
+            { value: "50M+", label: "Managed project budgets" },
+            { value: "90%", label: "Luxury Client Conversion" },
+            { value: "12+", label: "New global destinations" }
+          ]
+        }
+      },
+      {
+        number: "06",
+        title: "Daewoo India",
+        category: "Consumer Electronics / Pitch",
+        href: "https://docs.google.com/presentation/d/1mB-RZTy5-RGGi22jaZSgaMXED1BHjsyq/edit",
+        accent: "var(--accent-orange)",
+        blurb: "Re-entering a heritage tech brand into the Indian living room.",
+        cover: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=1400&q=80&auto=format&fit=crop",
+        details: {
+          challenge: "Daewoo, a legendary brand of the late 90s, wanted to re-enter the highly competitive Indian consumer electronics and power market after a 20-year hiatus.",
+          strategy: "Engineered a 'Nostalgia to Innovation' re-entry narrative. We leveraged Daewoo's legacy engineering trust and introduced it to a new generation of homeowners as 'Intelligence for the Indian Living Room'.",
+          outcome: "Constructed the master launch deck and investor strategy memo that defined the product roadmap, market entry positioning, and distributor outreach campaigns.",
+          stats: [
+            { value: "100+", label: "Distributor signups" },
+            { value: "15+", label: "Launch products mapped" },
+            { value: "$20M", label: "Initial market valuation" }
+          ]
+        }
+      }
+    ];
+
+    const archive = [
+      { number: "01", title: "Caesarstone", category: "Premium Surfaces", format: "Pitch Deck", year: "2025", href: "https://docs.google.com/presentation/d/1gyN-ei1xF3CThNAhg_1HFtL6d7mpR3k2/edit", accent: "var(--accent-orange)", blurb: "Repositioning a premium surfaces brand for Indian luxury interiors.", cover: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80&auto=format&fit=crop" },
+      { number: "02", title: "Amul Pitch", category: "Dairy / FMCG", format: "Strategy Pitch", year: "2025", href: "https://drive.google.com/file/d/118VNnNprA0vfdnY8zd4rYg5rNnJMkJyY/view", accent: "var(--accent-coral)", blurb: "Full strategy pitch for India's most iconic dairy brand.", cover: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=1200&q=80&auto=format&fit=crop" },
+      { number: "03", title: "Amul Campaign Idea", category: "FMCG / Campaign", format: "Campaign Concept", year: "2025", href: "https://drive.google.com/file/d/1elWF1tIm9dli-W4WHqXUph9q7xuUktU8/view", accent: "var(--accent-coral)", blurb: "A culturally rooted campaign system built around Indian memory.", cover: "https://images.unsplash.com/photo-1563865436914-3a8d2efc7d24?w=1200&q=80&auto=format&fit=crop" },
+      { number: "04", title: "Nuvama Wealth", category: "Wealth Management", format: "Content System", year: "2025", href: "https://drive.google.com/file/d/1EaeVEzyqDq1NTYbl9UO9Of5T_M3ox3WN/view", accent: "var(--accent-purple)", blurb: "A trust-led content engine for ultra-HNI wealth advisory.", cover: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80&auto=format&fit=crop" },
+      { number: "05", title: "Emkay Global", category: "Financial Services", format: "Pitch Deck", year: "2025", href: "https://drive.google.com/file/d/1_nIwhDI1Z-XBNPljW4MFJtUMWl6e22sb/view", accent: "var(--accent-teal)", blurb: "Translating institutional research into retail-grade narrative.", cover: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&q=80&auto=format&fit=crop" },
+      { number: "06", title: "Tamarind Global", category: "Hospitality", format: "Experience Deck", year: "2024", href: "https://drive.google.com/file/d/1KpLGjiQHjgypRKqa4b5kZ2BOeylVwlMw/view", accent: "var(--accent-yellow)", blurb: "Reframing destination management as cinematic editorial.", cover: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1200&q=80&auto=format&fit=crop" },
+      { number: "07", title: "Daewoo India", category: "Consumer Electronics", format: "Re-entry Pitch", year: "2024", href: "https://docs.google.com/presentation/d/1mB-RZTy5-RGGi22jaZSgaMXED1BHjsyq/edit", accent: "var(--accent-orange)", blurb: "Re-entering a heritage tech brand into the Indian living room.", cover: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=1200&q=80&auto=format&fit=crop" },
+      { number: "08", title: "Ayouthveda", category: "Beauty / Ayurveda", format: "Brand Pitch", year: "2025", href: "https://drive.google.com/file/d/1dsfrWEVDXXer-IRXiM-wELH9J49W7wCs/view", accent: "var(--accent-teal)", blurb: "A modern-Ayurveda beauty positioning rooted in clinical credibility.", cover: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=1200&q=80&auto=format&fit=crop" },
+      { number: "09", title: "Dr Shroff", category: "Healthcare", format: "Brand Deck", year: "2025", href: "https://drive.google.com/file/d/1zFQpQKi2OXxTFF0lt3-hSzsQe3PFu_VP/view", accent: "var(--accent-purple)", blurb: "Strategic positioning for a legacy eye-care institution.", cover: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1200&q=80&auto=format&fit=crop" },
+      { number: "10", title: "Motofyx", category: "Automotive / Aftermarket", format: "Pitch Deck", year: "2024", href: "https://drive.google.com/file/d/1RCc24gQ90Atl11mrxxN5gR0xfrKvos0o/view", accent: "var(--accent-coral)", blurb: "Reimagining the on-demand car service experience.", cover: "https://images.unsplash.com/photo-1486006920555-c77dcf18193c?w=1200&q=80&auto=format&fit=crop" },
+      { number: "11", title: "Hariom Pipes", category: "Infrastructure / B2B", format: "Investor Pitch", year: "2024", href: "https://drive.google.com/file/d/1vckHNOIWpNHy4jahLAAGlMT15hFgo4df/view", accent: "var(--accent-yellow)", blurb: "Narrative engineering for an industrial steel pipes manufacturer.", cover: "https://images.unsplash.com/photo-1565939271438-2e4f04a08b0a?w=1200&q=80&auto=format&fit=crop" },
+      { number: "12", title: "Gulshan", category: "Real Estate / Luxury", format: "Brand Pitch", year: "2025", href: "https://drive.google.com/file/d/1N5GH3cfSIxepUHbUaHwbskCRtsNylSVn/view", accent: "var(--accent-orange)", blurb: "Repositioning a real-estate house for the new luxury buyer.", cover: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=80&auto=format&fit=crop" },
+      { number: "13", title: "Pressto", category: "Premium Laundry", format: "Strategy Pitch", year: "2024", href: "https://drive.google.com/file/d/1QaKYHxKb0GbKkJtu6C3lrAPofzzyhIOl/view", accent: "var(--accent-teal)", blurb: "Service-design and brand for a Spanish-origin laundry network.", cover: "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=1200&q=80&auto=format&fit=crop" },
+      { number: "14", title: "100 Pipers", category: "Spirits / Premium", format: "Campaign Pitch", year: "2025", href: "https://drive.google.com/file/d/1RV_Sod4bgbQdoS8wsUVF4y4fLNC_ARpt/view", accent: "var(--accent-purple)", blurb: "A modern toast to a heritage scotch: culture-led activation.", cover: "https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=1200&q=80&auto=format&fit=crop" },
+      { number: "15", title: "21 Shots", category: "Beverage / Youth", format: "Brand Launch", year: "2025", href: "https://drive.google.com/file/d/1Q3Kj065P1-TkO8G6Toy-LdTFmuPxXm4E/view", accent: "var(--accent-coral)", blurb: "A challenger-spirit identity built for India's Gen-Z bar.", cover: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1200&q=80&auto=format&fit=crop" },
+      { number: "16", title: "SAS", category: "Enterprise / SaaS", format: "Strategy Memo", year: "2024", href: "https://drive.google.com/file/d/1oRMchl9X3-oKLaYQCS_X1xkoDFHlL2IO/view", accent: "var(--accent-yellow)", blurb: "Content-led demand engine for an analytics enterprise.", cover: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&auto=format&fit=crop" },
+      { number: "17", title: "Rainbow Hospitals", category: "Healthcare / Women & Child", format: "Brand Deck", year: "2025", href: "https://drive.google.com/file/d/1rRcPGkeEgvYqgToGHNidqT7roOiFFbUw/view", accent: "var(--accent-teal)", blurb: "A trust-first narrative for a leading paediatric chain.", cover: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80&auto=format&fit=crop" }
+    ];
+
+    const aiVideos = [
+      { title: "Amul Videos", href: "https://drive.google.com/drive/folders/1YZxQkFEBvOL4JEYQF1s21C4FyzXM-l_S", meta: "Brand Films", brand: "Amul", accent: "var(--accent-coral)", cover: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=1400&q=80&auto=format&fit=crop", description: "A library of AI-directed brand films for India's most beloved dairy house: concept, script, shotlist, edit." },
+      { title: "Bark Out Loud", href: "https://drive.google.com/drive/folders/19ufx7zULcBzTEY3f4bbRkvO9nTuBj6K4", meta: "Pet Care / Performance", brand: "Bark Out Loud", accent: "var(--accent-yellow)", cover: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1400&q=80&auto=format&fit=crop", description: "Performance creative for a challenger pet-care brand: UGC, hooks and product films tuned for paid social." },
+      { title: "Pitches & Product Videos", href: "https://drive.google.com/drive/folders/1mu1ra7uIXNp_GvyhmLyxhwWYbgNndui1", meta: "Multi-Brand Studio", brand: "Studio", accent: "var(--accent-purple)", cover: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1400&q=80&auto=format&fit=crop", description: "Premium production-studio cuts: pitch films, product reveals and brand sizzles built across categories." },
+      { title: "UGC & Product Videos", href: "https://drive.google.com/drive/folders/1mBZlp_BZc_6NXsfxozUeuLGUS5vptlX5", meta: "Creator-led / Shorts", brand: "Creator Studio", accent: "var(--accent-orange)", cover: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1400&q=80&auto=format&fit=crop", description: "Creator-grade product films engineered for retention: hook, demo, payoff. Built for Reels and TikTok." },
+      { title: "Siddhim School", href: "https://drive.google.com/drive/folders/1tipNKwg-cBMauwE5SbA1avtNo7eadHIn", meta: "Education / Founder", brand: "Siddhim", accent: "var(--accent-teal)", cover: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1400&q=80&auto=format&fit=crop", description: "A founder-led content system for an Indian education brand: stories of pedagogy, parents and proof." }
+    ];
+
+    const contentLibrary = [
+      { title: "Affiliate", href: "https://drive.google.com/drive/folders/1NiK3veoC2C_MZ9bW_Kj2X78imcLewkXN", meta: "Conversion Editorial", accent: "var(--accent-coral)", count: "12 Articles", description: "Performance-marketing playbooks: affiliate funnels, comparison content and conversion editorial.", cover: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=80&auto=format&fit=crop" },
+      { title: "Crypto", href: "https://drive.google.com/drive/folders/1vTHvyhPI1Wt5OpnMQDa_aFTVHh1DmYVf", meta: "Web3 / DeFi", accent: "var(--accent-purple)", count: "9 Articles", description: "Onchain narratives: DeFi explainers, protocol deep-dives and token-launch storytelling.", cover: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1400&q=80&auto=format&fit=crop" },
+      { title: "Development", href: "https://drive.google.com/drive/folders/18nZNUhgmKNH8a3r9Th43_VQorfsU7CBz", meta: "Engineering", accent: "var(--accent-teal)", count: "14 Articles", description: "Developer marketing: engineering blogs, framework explainers and infra documentation.", cover: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1400&q=80&auto=format&fit=crop" },
+      { title: "Education", href: "https://drive.google.com/drive/folders/1RRqn-qXSROI6WUSXp8gAnq1KFoPasS4B", meta: "Learning Brands", accent: "var(--accent-yellow)", count: "11 Articles", description: "Editorial for learning brands: pedagogy, parent psychology and outcome-led storytelling.", cover: "https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=1400&q=80&auto=format&fit=crop" },
+      { title: "Finance", href: "https://drive.google.com/drive/folders/1oTeTZ1tis5OhbEaTE52NHUiPG0vR56NQ", meta: "Wealth / Banking", accent: "var(--accent-orange)", count: "16 Articles", description: "Market explainers, equity research distilled, and trust-led content for wealth advisory.", cover: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1400&q=80&auto=format&fit=crop" },
+      { title: "Food", href: "https://drive.google.com/drive/folders/1DedpGIYx6eMpWxF3MKZwfiX5KnCQwoAr", meta: "F&B / Hospitality", accent: "var(--accent-coral)", count: "8 Articles", description: "Cookbooks, menu poetry and restaurant editorial: food written like it deserves a slow read.", cover: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=80&auto=format&fit=crop" },
+      { title: "Miscellaneous", href: "https://drive.google.com/drive/folders/1crtAKJb8UStvhWmnXXY2Ow42FSQMz21i", meta: "Cross-vertical", accent: "var(--accent-purple)", count: "10 Articles", description: "Cross-category editorial: essays, manifestos and one-off cultural commentary.", cover: "https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=1400&q=80&auto=format&fit=crop" },
+      { title: "Technical", href: "https://drive.google.com/drive/folders/1KMbYdDG0lu_isC5VG0CqmWpzOzzmPNIV", meta: "Long-form / SaaS", accent: "var(--accent-teal)", count: "13 Articles", description: "Long-form technical content for SaaS: architecture, integrations, and engineering thought leadership.", cover: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=80&auto=format&fit=crop" }
+    ];
+
+    const brands = [
+      { name: "Amul", category: "Dairy / FMCG", type: "Campaign + Films", domain: "amul.com", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Amul_official_logo.svg" },
+      { name: "Caesarstone", category: "Premium Surfaces", type: "Brand Strategy", domain: "caesarstone.com" },
+      { name: "VinFast", category: "Automotive / EV", type: "Launch Content", domain: "vinfast.com", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/1/1a/VinFast_logo.svg" },
+      { name: "Nykaa Man", category: "Men's Grooming", type: "Editorial System", domain: "nykaa.com" },
+      { name: "Relaxo", category: "Footwear / FMCG", type: "Performance Content", domain: "relaxofootwear.com", logoUrl: "https://relaxofootwear.com/cdn/shop/files/logo.svg?v=1717580032" },
+      { name: "Krisumi", category: "Luxury Real Estate", type: "Brand Narrative", domain: "krisumi.com", logoUrl: "https://krisumi.com/wp-content/uploads/2023/07/logo.png" },
+      { name: "Wonder Cement", category: "Building Materials", type: "Brand Strategy", domain: "wondercement.com" },
+      { name: "Microtek", category: "Consumer Electronics", type: "Content Engine", domain: "microtek.co.in" },
+      { name: "EuroSchool", category: "K-12 Education", type: "Editorial System", domain: "euroschoolindia.com", logoUrl: "https://www.euroschoolindia.com/wp-content/uploads/2024/12/euro-logo.webp" },
+      { name: "Nuvama", category: "Wealth Management", type: "Trust-led Content", domain: "nuvamawealth.com" },
+      { name: "Emkay Global", category: "Financial Services", type: "Research → Retail", domain: "emkayglobal.com" },
+      { name: "ATS", category: "Real Estate", type: "Brand Narrative", domain: "atsgreens.com" },
+      { name: "Hariom Pipes", category: "Industrial / B2B", type: "Investor Story", domain: "hariompipes.com" },
+      { name: "Daewoo", category: "Consumer Electronics", type: "Re-entry Pitch", domain: "daewoo.com" },
+      { name: "Motofyx", category: "Automotive / Aftermarket", type: "Brand Pitch + Films", domain: "motofyx.com" },
+      { name: "Bark Out Loud", category: "Pet Care", type: "Performance Films", domain: "barkoutloud.com" },
+      { name: "Landmark", category: "Retail", type: "Editorial System", domain: "landmarkgroup.com" },
+      { name: "RV Limousine", category: "Luxury Mobility", type: "Brand Identity", domain: "rvlimousine.com" },
+      { name: "Capitol Real Estate", category: "Real Estate", type: "Sales Narrative", domain: "capitolgroup.in", logoUrl: "https://capitolgroup.in/img/capitollogo.jpg" },
+      { name: "MSK Real Estate", category: "Real Estate", type: "Brand Pitch", domain: "mskrealestate.com" },
+      { name: "Binary Wall", category: "Technology / SaaS", type: "Content System", domain: "binarywall.com" },
+      { name: "21 Shots", category: "Beverage / Youth", type: "Launch Identity", domain: "21shots.in" }
+    ];
+
+    const BRAND_COLORS = {
+      "Amul": "#E31D23",
+      "Caesarstone": "#4a5568",
+      "VinFast": "#00529C",
+      "Nykaa Man": "#FC2779",
+      "Relaxo": "#0A54A4",
+      "Krisumi": "#B3924C",
+      "Wonder Cement": "#E21836",
+      "Microtek": "#005DAA",
+      "EuroSchool": "#003A70",
+      "Nuvama": "#6B21A8",
+      "Emkay Global": "#0f766e",
+      "ATS": "#15803d",
+      "Hariom Pipes": "#b45309",
+      "Daewoo": "#1e3a8a",
+      "Motofyx": "#be123c",
+      "Bark Out Loud": "#c2410c",
+      "Landmark": "#db2777",
+      "RV Limousine": "#171717",
+      "Capitol Real Estate": "#1e3a8a",
+      "MSK Real Estate": "#047857",
+      "Binary Wall": "#1d4ed8",
+      "21 Shots": "#e11d48",
+    };
+
+    const systems = [
+      {
+        name: "The Content Engine",
+        code: "SYS·01",
+        accent: "var(--accent-coral)",
+        pillars: ["Intake", "Strategy", "Editorial", "Distribution", "Compounding"],
+        blurb: "An always-on factory for branded content. Briefs in. Ranked, repurposed, attributed content out.",
+      },
+      {
+        name: "The GEO Engine",
+        code: "SYS·02",
+        accent: "var(--accent-purple)",
+        pillars: ["Prompts", "Entities", "Citations", "Schema", "Surfacing"],
+        blurb: "Generative Engine Optimization. Built so AI search models cite your brand by name.",
+      },
+      {
+        name: "The Founder Engine",
+        code: "SYS·03",
+        accent: "var(--accent-teal)",
+        pillars: ["Voice", "Narrative", "Cadence", "Proof", "Pipeline"],
+        blurb: "A founder-brand operating system. Turns thought-leadership into measurable demand.",
+      }
+    ];
+
+    const PILLAR_DESCRIPTIONS = {
+      "SYS·01": {
+        "Intake": "Capturing raw insights from client briefs, founder notes, and brand workshops to form a structured intake database.",
+        "Strategy": "Analyzing audience intent, search footprints, and competitor gaps to define a unique angle of attack.",
+        "Editorial": "Drafting high-quality cornerstone essays, case studies, and visual newsletters that resonate with industry peers.",
+        "Distribution": "Deploying assets across newsletters, LinkedIn, and media channels to maximize reach and attribution.",
+        "Compounding": "Monitoring performance and repurposing top assets to build a self-sustaining traffic and authority loop."
+      },
+      "SYS·02": {
+        "Prompts": "Structuring semantic prompts that modern Generative AI search systems use when fetching brand info.",
+        "Entities": "Establishing the brand as a key recognized entity within Google and AI knowledge bases.",
+        "Citations": "Securing mentions and backlinks from high-authority index domains to act as citations in AI outputs.",
+        "Schema": "Configuring semantic schema markup and entity references to make data easily parsed by LLM scrapers.",
+        "Surfacing": "Optimizing context windows so that searches for category solutions surface your brand by name."
+      },
+      "SYS·03": {
+        "Voice": "Distilling the founder's authentic experiences, stories, and vocabulary into a consistent brand voice guideline.",
+        "Narrative": "Building a core message framework that connects personal journeys with business value propositions.",
+        "Cadence": "Maintaining a reliable, high-signal content calendar to build trust and compound memory over time.",
+        "Proof": "Interweaving case studies, testimonials, and verified outcomes to validate claims organically.",
+        "Pipeline": "Aligning thought-leadership posts with direct conversion pathways to drive high-intent inbound leads."
+      }
+    };
+
+    const stats = [
+      { k: "6+", v: "Years building brands" },
+      { k: "20+", v: "Brands operated for" },
+      { k: "3.5×", v: "Average ROI delivered" },
+      { k: "45%", v: "Organic growth lift" },
+      { k: "80+", v: "Long-form articles shipped" }
+    ];
+  </script>
+
+  <!-- Interactive JavaScript Engine -->
+  <script>
+    let activeWorkCategory = "All";
+    let activeArchiveCategory = "All";
+    let currentTheme = "light";
+
+    // Initialize Page
+    document.addEventListener("DOMContentLoaded", () => {
+      // Setup Theme
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        setTheme("dark");
+      } else {
+        setTheme("light");
+      }
+
+      // Render Everything
+      renderWorkFilters();
+      renderWorkGrid();
+      
+      renderArchiveFilters();
+      renderArchiveGrid();
+
+      renderAIVideos();
+      renderContentLibrary();
+      renderBrandUniverse();
+      renderSystems();
+      renderStats();
+
+      // Trigger scroll observer
+      setupScrollObserver();
+    });
+
+    // Theme Toggle
+    function setTheme(theme) {
+      currentTheme = theme;
+      const themeBtn = document.getElementById("theme-btn");
+      if (theme === "dark") {
+        document.documentElement.classList.add("dark");
+        themeBtn.innerText = "☼ Light";
+      } else {
+        document.documentElement.classList.remove("dark");
+        themeBtn.innerText = "☾ Dark";
+      }
+    }
+
+    function toggleTheme() {
+      if (currentTheme === "dark") {
+        setTheme("light");
+      } else {
+        setTheme("dark");
+      }
+    }
+
+    // Clipboard copy
+    function copyToClipboard(value, elementId) {
+      try {
+        navigator.clipboard.writeText(value);
+        const el = document.getElementById(elementId);
+        el.innerText = "Copied! ✓";
+        el.classList.remove("opacity-0");
+        el.classList.add("opacity-100", "text-[var(--accent-orange)]");
+        setTimeout(() => {
+          el.innerText = "Copy ⧉";
+          el.classList.remove("text-[var(--accent-orange)]");
+        }, 2000);
+      } catch (err) {
+        console.error("Failed to copy", err);
+      }
+    }
+
+    // Scroll Observer
+    function setupScrollObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("reveal-visible");
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+
+      document.querySelectorAll(".reveal-init").forEach(el => observer.observe(el));
+    }
+
+    // Category Filtering: Selected Work
+    function renderWorkFilters() {
+      const categories = ["All", "Brand Strategy", "Campaigns", "Content Systems"];
+      const container = document.getElementById("work-filters");
+      container.innerHTML = categories.map(cat => {
+        const isActive = activeWorkCategory === cat;
+        return `
+          <button
+            onclick="setWorkFilter('${cat}')"
+            class="rounded-full px-5 py-2 border transition-all duration-300 text-[10px] cursor-pointer hover:bg-[#222222] hover:text-white dark:hover:bg-white dark:hover:text-black"
+            style="
+              border-color: ${isActive ? 'var(--accent-coral)' : 'var(--rule)'};
+              background-color: ${isActive ? 'var(--accent-coral)' : 'transparent'};
+              color: ${isActive ? 'white' : 'inherit'}
+            "
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setWorkFilter(cat) {
+      activeWorkCategory = cat;
+      renderWorkFilters();
+      renderWorkGrid();
+    }
+
+    function renderWorkGrid() {
+      const container = document.getElementById("work-grid");
+      const filtered = featuredWork.filter(p => {
+        if (activeWorkCategory === "All") return true;
+        if (activeWorkCategory === "Brand Strategy") {
+          return p.category.toLowerCase().includes("strategy") || p.category.toLowerCase().includes("pitch");
+        }
+        if (activeWorkCategory === "Campaigns") {
+          return p.category.toLowerCase().includes("campaign");
+        }
+        if (activeWorkCategory === "Content Systems") {
+          return p.category.toLowerCase().includes("system") || p.category.toLowerCase().includes("wealth");
+        }
+        return true;
+      });
+
+      container.innerHTML = filtered.map((p, idx) => {
+        return `
+          <a
+            href="#"
+            onclick="openCaseStudyModal(event, 'featured', ${idx})"
+            class="group relative block aspect-[3/4] overflow-hidden rounded-sm bg-card border border-rule shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl reveal-init reveal-visible"
+          >
+            <img
+              src="${p.cover}"
+              alt="${p.title}"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div
+              class="absolute inset-0 transition-opacity duration-500"
+              style="background: linear-gradient(180deg, color-mix(in oklab, ${p.accent} 30%, transparent) 0%, transparent 35%, rgba(0,0,0,0.78) 100%)"
+            ></div>
+            <div class="relative flex h-full flex-col justify-between p-6 text-white">
+              <div class="flex items-start justify-between font-label">
+                <span class="rounded-full bg-white/10 px-2 py-1 backdrop-blur-md border border-white/5">${p.number}</span>
+                <span class="rounded-full border border-white/20 px-2 py-1 backdrop-blur-md">${p.category}</span>
+              </div>
+              <div>
+                <div class="mb-4 inline-block h-2 w-10" style="background: ${p.accent}"></div>
+                <h3 class="font-serif text-4xl md:text-5xl leading-none text-white">${p.title}</h3>
+                <p class="mt-3 max-w-xs text-sm text-white/80">${p.blurb}</p>
+                <div class="mt-6 font-label flex items-center gap-2 opacity-90 text-white">
+                  Open the case
+                  <span class="transition-transform group-hover:translate-x-1" style="color: ${p.accent}">→</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    // Category Filtering: Archive
+    function renderArchiveFilters() {
+      const categories = ["All", "Pitches & Decks", "Campaigns", "Content Systems", "Real Estate & Luxury"];
+      const container = document.getElementById("archive-filters");
+      container.innerHTML = categories.map(cat => {
+        const isActive = activeArchiveCategory === cat;
+        return `
+          <button
+            onclick="setArchiveFilter('${cat}')"
+            class="rounded-full px-5 py-2 border transition-all duration-300 text-[10px] cursor-pointer hover:bg-[#222222] hover:text-white dark:hover:bg-white dark:hover:text-black"
+            style="
+              border-color: ${isActive ? 'var(--accent-purple)' : 'var(--rule)'};
+              background-color: ${isActive ? 'var(--accent-purple)' : 'transparent'};
+              color: ${isActive ? 'white' : 'inherit'}
+            "
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setArchiveFilter(cat) {
+      activeArchiveCategory = cat;
+      renderArchiveFilters();
+      renderArchiveGrid();
+    }
+
+    function renderArchiveGrid() {
+      const container = document.getElementById("archive-grid");
+      const filtered = archive.filter(p => {
+        if (activeArchiveCategory === "All") return true;
+        if (activeArchiveCategory === "Pitches & Decks") {
+          return p.format.toLowerCase().includes("deck") || p.format.toLowerCase().includes("pitch");
+        }
+        if (activeArchiveCategory === "Campaigns") {
+          return p.format.toLowerCase().includes("campaign") || p.format.toLowerCase().includes("launch");
+        }
+        if (activeArchiveCategory === "Content Systems") {
+          return p.format.toLowerCase().includes("system") || p.format.toLowerCase().includes("memo");
+        }
+        if (activeArchiveCategory === "Real Estate & Luxury") {
+          return p.category.toLowerCase().includes("real estate") || p.category.toLowerCase().includes("luxury") || p.category.toLowerCase().includes("premium");
+        }
+        return true;
+      });
+
+      document.getElementById("archive-count-label").innerText = `${filtered.length} catalogued · Pitches, memos, brand systems`;
+
+      container.innerHTML = filtered.map((p, idx) => {
+        return `
+          <a
+            href="#"
+            onclick="openCaseStudyModal(event, 'archive', ${idx})"
+            class="group relative flex flex-col overflow-hidden rounded-sm border border-rule bg-card-custom shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl reveal-init reveal-visible"
+          >
+            <div class="relative aspect-[4/5] overflow-hidden">
+              <img
+                src="${p.cover}"
+                alt="${p.title}"
+                loading="lazy"
+                class="absolute inset-0 h-full w-full object-cover grayscale-[35%] transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+              />
+              <div
+                class="absolute inset-0"
+                style="background: linear-gradient(180deg, color-mix(in oklab, ${p.accent} 30%, transparent) 0%, transparent 40%, rgba(0,0,0,0.7) 100%)"
+              ></div>
+
+              <!-- Library card header -->
+              <div class="absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-4 font-label text-white">
+                <span class="rounded-full bg-white/10 px-2 py-1 backdrop-blur-md border border-white/5">A.${p.number}</span>
+                <span class="rounded-full border border-white/20 px-2 py-1 backdrop-blur-md">${p.format}</span>
+              </div>
+
+              <!-- Foot -->
+              <div class="absolute inset-x-0 bottom-0 px-4 pb-4 text-white">
+                <div class="mb-2 inline-block h-1.5 w-8" style="background: ${p.accent}"></div>
+                <h3 class="font-serif text-3xl leading-[0.95] tracking-tight text-white">${p.title}</h3>
+                <p class="mt-1 font-label text-white/80">${p.category}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 border-t border-rule bg-card-custom p-4 font-label">
+              <span class="flex items-center gap-2 text-foreground/60">
+                <span class="inline-block h-2 w-2 rounded-full" style="background: ${p.accent}"></span>
+                ${p.year}
+              </span>
+              <span class="text-foreground/60 transition-colors group-hover:text-foreground">
+                Open deck →
+              </span>
+            </div>
+
+            <!-- Hover blurb overlay -->
+            <div class="pointer-events-none absolute inset-x-3 bottom-20 translate-y-2 rounded-sm border border-white/15 bg-black/90 p-3 text-xs text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              ${p.blurb}
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    // Modal Control
+    function openCaseStudyModal(event, type, index) {
+      if (event) event.preventDefault();
+      
+      let p;
+      if (type === 'featured') {
+        p = featuredWork[index];
+      } else {
+        const filtered = archive.filter(item => {
+          if (activeArchiveCategory === "All") return true;
+          if (activeArchiveCategory === "Pitches & Decks") {
+            return item.format.toLowerCase().includes("deck") || item.format.toLowerCase().includes("pitch");
+          }
+          if (activeArchiveCategory === "Campaigns") {
+            return item.format.toLowerCase().includes("campaign") || item.format.toLowerCase().includes("launch");
+          }
+          if (activeArchiveCategory === "Content Systems") {
+            return item.format.toLowerCase().includes("system") || item.format.toLowerCase().includes("memo");
+          }
+          if (activeArchiveCategory === "Real Estate & Luxury") {
+            return item.category.toLowerCase().includes("real estate") || item.category.toLowerCase().includes("luxury") || item.category.toLowerCase().includes("premium");
+          }
+          return true;
+        });
+        p = filtered[index];
+      }
+
+      const modal = document.getElementById("case-study-modal");
+      const details = p.details || {
+        challenge: "Details coming soon. This brand system involved strategic planning, asset creation, and content distribution designed to compound authority.",
+        strategy: "Developed custom positioning and narrative frameworks aligned with the brand's unique market advantages.",
+        outcome: "Successfully launched the brand system to drive measurable audience engagement and client growth.",
+        stats: [
+          { value: "2026", label: "Project Year" },
+          { value: "100%", label: "Custom Built" }
+        ]
+      };
+
+      let statsHTML = '';
+      if (details.stats && details.stats.length > 0) {
+        statsHTML = `
+          <div class="mt-8 border-t border-rule pt-6 grid grid-cols-3 gap-4">
+            ${details.stats.map(st => `
+              <div class="text-left">
+                <div class="font-serif text-2xl md:text-3xl font-semibold leading-none" style="color: ${p.accent}">
+                  ${st.value}
+                </div>
+                <div class="font-label text-[9px] text-foreground/50 mt-2 tracking-wider leading-tight">${st.label}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      modal.innerHTML = `
+        <div class="relative flex flex-col md:flex-row h-full max-h-[90vh] md:max-h-[80vh]">
+          <!-- Cover Image Left -->
+          <div class="relative w-full md:w-5/12 h-56 md:h-auto overflow-hidden bg-[#222222]">
+            <img src="${p.cover}" alt="${p.title}" class="h-full w-full object-cover transition-transform duration-1000 hover:scale-105" />
+            <div class="absolute inset-0" style="background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.7) 100%)"></div>
+            <div class="absolute left-6 bottom-6 text-white">
+              <span class="font-label rounded-full bg-white/20 px-3 py-1 text-[9px] backdrop-blur-md border border-white/10 text-white">
+                ${p.number}
+              </span>
+              <h4 class="mt-2 font-serif text-3xl leading-none text-white">${p.title}</h4>
+            </div>
+          </div>
+
+          <!-- Content Right -->
+          <div class="flex-1 flex flex-col p-8 md:p-10 overflow-y-auto">
+            <!-- Header -->
+            <div class="flex items-start justify-between border-b border-rule pb-4">
+              <div>
+                <span class="font-label text-[9px] tracking-widest" style="color: ${p.accent}">${p.category}</span>
+                <h3 class="font-serif text-4xl mt-1 tracking-tight">${p.title}</h3>
+              </div>
+              <button onclick="closeCaseStudyModal()" class="rounded-full border border-rule w-8 h-8 flex items-center justify-center hover:bg-foreground hover:text-background transition-colors leading-none font-sans text-xs cursor-pointer">
+                ✕
+              </button>
+            </div>
+
+            <!-- Details body -->
+            <div class="mt-6 space-y-6 text-foreground/80">
+              <div>
+                <h5 class="font-label text-[9px] text-foreground/40 mb-1.5 tracking-wider">The Challenge</h5>
+                <p class="font-sans text-[13px] md:text-[14px] leading-relaxed">${details.challenge}</p>
+              </div>
+              <div>
+                <h5 class="font-label text-[9px] text-foreground/40 mb-1.5 tracking-wider">The Strategy</h5>
+                <p class="font-sans text-[13px] md:text-[14px] leading-relaxed">${details.strategy}</p>
+              </div>
+              <div>
+                <h5 class="font-label text-[9px] text-foreground/40 mb-1.5 tracking-wider">The Outcome</h5>
+                <p class="font-sans text-[13px] md:text-[14px] leading-relaxed">${details.outcome}</p>
+              </div>
+            </div>
+
+            <!-- Key Stats -->
+            ${statsHTML}
+
+            <!-- Action Footer -->
+            <div class="mt-8 pt-6 border-t border-rule flex flex-wrap gap-4 items-center justify-between">
+              <span class="text-[9px] text-foreground/40 font-label">
+                ©2026 Harsh Mishra
+              </span>
+              <a href="${p.href}" target="_blank" class="rounded-full px-5 py-2.5 text-[10px] font-label text-white hover:opacity-90 transition-opacity flex items-center gap-1.5" style="background: ${p.accent}">
+                Open Original Deck <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.showModal();
+      document.body.style.overflow = "hidden";
+
+      // Setup backdrop close
+      modal.onclick = (e) => {
+        if (e.target === modal) closeCaseStudyModal();
+      };
+    }
+
+    function closeCaseStudyModal() {
+      const modal = document.getElementById("case-study-modal");
+      modal.close();
+      document.body.style.overflow = "";
+    }
+
+    // Chapter IV: AI Videos
+    function renderAIVideos() {
+      const container = document.getElementById("ai-videos-grid");
+      container.innerHTML = aiVideos.map((v, i) => `
+        <a href="${v.href}" target="_blank" class="group relative flex flex-col overflow-hidden rounded-sm border border-white/10 bg-white/[0.03] transition-all duration-500 hover:-translate-y-1 hover:border-[var(--accent-yellow)]/60">
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="${v.cover}" alt="${v.title}" class="h-full w-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+            <div class="pointer-events-none absolute inset-0 mix-blend-multiply opacity-60 transition-opacity duration-500 group-hover:opacity-30" style="background: linear-gradient(180deg, transparent 30%, ${v.accent} 130%)"></div>
+            <div class="absolute left-4 top-4 flex items-center gap-2 font-label text-white">
+              <span class="rounded-full bg-white/10 px-2 py-1 backdrop-blur-md border border-white/5">Reel ${String(i+1).padStart(2, '0')}</span>
+            </div>
+            <div class="absolute right-4 top-4 font-label text-white/95">
+              <span class="rounded-full border border-white/20 px-2 py-1 backdrop-blur-md">${v.meta}</span>
+            </div>
+            <div class="absolute left-4 bottom-4 right-4 flex items-end justify-between">
+              <span class="rounded-sm px-3 py-1 font-label text-foreground" style="background: ${v.accent}">${v.brand}</span>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col gap-3 p-6 text-white">
+            <h3 class="font-serif text-3xl md:text-4xl leading-tight text-white">${v.title}</h3>
+            <p class="text-sm opacity-60 leading-relaxed">${v.description}</p>
+            <div class="mt-auto flex items-center justify-between pt-4 font-label text-white/75">
+              <span>Open the reel</span>
+              <span class="transition-transform group-hover:translate-x-1" style="color: ${v.accent}">→</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // Chapter V: Content Library
+    function renderContentLibrary() {
+      const container = document.getElementById("library-grid");
+      container.innerHTML = contentLibrary.map((c, i) => {
+        return `
+          <a href="${c.href}" target="_blank" class="group relative flex flex-col overflow-hidden rounded-sm border border-rule bg-card-custom shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl" style="box-shadow: 0 1px 0 var(--rule)">
+            <div class="relative aspect-[3/4] overflow-hidden">
+              <img src="${c.cover}" alt="${c.title}" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0" style="background: linear-gradient(180deg, color-mix(in oklab, ${c.accent} 35%, transparent) 0%, color-mix(in oklab, ${c.accent} 5%, transparent) 35%, rgba(0,0,0,0.55) 100%)"></div>
+              
+              <!-- Masthead -->
+              <div class="absolute inset-x-0 top-0 px-5 pt-5 text-white">
+                <div class="flex items-baseline justify-between font-label">
+                  <span>The Library</span>
+                  <span>№ ${String(i+1).padStart(2, '0')}</span>
+                </div>
+                <div class="mt-1 h-px w-full bg-white/30" style="background-color: rgba(255,255,255,0.3)"></div>
+              </div>
+
+              <!-- Cover Title -->
+              <div class="absolute inset-x-0 bottom-0 px-5 pb-5 text-white">
+                <p class="font-label text-white/90">${c.meta}</p>
+                <h3 class="mt-2 font-serif text-5xl leading-[0.9] tracking-tight text-white">${c.title}</h3>
+                <p class="mt-2 font-serif italic text-lg text-white/95">articles</p>
+              </div>
+
+            </div>
+
+            <!-- Footer Strip -->
+            <div class="flex items-center justify-between gap-3 border-t border-rule bg-card-custom p-4 font-label">
+              <span class="flex items-center gap-2 text-foreground/75">
+                <span class="inline-block h-2 w-2 rounded-full" style="background: ${c.accent}"></span>
+                ${c.count}
+              </span>
+              <span class="text-foreground/60 transition-colors group-hover:text-foreground">
+                Open →
+              </span>
+            </div>
+
+            <!-- Description overlay -->
+            <div class="pointer-events-none absolute inset-x-3 bottom-20 translate-y-2 rounded-sm border border-white/20 bg-black/90 p-3 text-xs text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              ${c.description}
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    // Chapter VI: Brand Universe
+    function renderBrandUniverse() {
+      const container = document.getElementById("brand-grid");
+      document.getElementById("brand-count-label").innerText = `${brands.length} brands · 11 categories`;
+
+      container.innerHTML = brands.map((b, idx) => {
+        const brandColor = BRAND_COLORS[b.name] || 'var(--accent-orange)';
+        const logoUrl = b.logoUrl || (b.domain ? `https://logo.clearbit.com/${b.domain}` : null);
+        
+        return `
+          <div class="group relative border-r border-b border-rule aspect-[5/3] overflow-hidden bg-card-custom">
+            <!-- Dynamic brand color wash -->
+            <div class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style="background: radial-gradient(120% 80% at 50% 100%, color-mix(in oklab, ${brandColor} 18%, transparent), transparent 70%)"></div>
+
+            <!-- Logo or wordmark -->
+            <div class="absolute inset-0 flex items-center justify-center p-8 transition-all duration-500 group-hover:opacity-0 group-hover:scale-95">
+              ${logoUrl ? `
+                <img
+                  src="${logoUrl}"
+                  alt="${b.name}"
+                  class="max-h-12 md:max-h-16 max-w-[70%] object-contain grayscale opacity-85 transition-all duration-500 group-hover:opacity-100 group-hover:scale-105 group-hover:grayscale-0 dark:invert dark:brightness-200 dark:contrast-200"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"
+                />
+                <span class="font-serif text-3xl md:text-4xl text-foreground tracking-tight text-center hidden">${b.name}</span>
+              ` : `
+                <span class="font-serif text-3xl md:text-4xl text-foreground tracking-tight text-center transition-all duration-500 group-hover:scale-105">${b.name}</span>
+              `}
+            </div>
+
+            <!-- Plaque number -->
+            <span class="absolute left-4 top-3 font-label text-foreground/35">№ ${String(idx+1).padStart(2, '0')}</span>
+
+            <!-- Hover reveal - credit plaque -->
+            <div class="absolute inset-0 flex flex-col justify-end p-6 opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0" style="background: color-mix(in oklab, ${brandColor} 8%, var(--card))">
+              <span class="font-label text-foreground/65">${b.type}</span>
+              <h3 class="mt-2 font-serif text-2xl md:text-3xl leading-tight">${b.name}</h3>
+              <span class="mt-1 font-label text-foreground/75">${b.category}</span>
+              <span class="mt-4 inline-block h-0.5 w-10" style="background: ${brandColor}"></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Chapter VII: Systems
+    function renderSystems() {
+      const container = document.getElementById("systems-container");
+      container.innerHTML = systems.map((s, i) => {
+        return `
+          <div class="border-t border-rule py-20 md:py-32" style="background: color-mix(in oklab, ${s.accent} 6%, var(--background))">
+            <div class="mx-auto max-w-[1500px] px-6 md:px-10 grid gap-10 md:grid-cols-12 reveal-init">
+              <div class="md:col-span-4 flex flex-col gap-6">
+                <span class="font-label" style="color: ${s.accent}">${s.code}</span>
+                <h3 class="font-serif text-5xl md:text-6xl leading-[0.95]">${s.name}</h3>
+                <p class="opacity-70 max-w-sm">${s.blurb}</p>
+              </div>
+              <div class="md:col-span-8">
+                <div class="grid grid-cols-5 gap-2 md:gap-4 items-stretch">
+                  ${s.pillars.map((p, idx) => `
+                    <div
+                      class="group/pillar relative rounded-sm border border-rule bg-card-custom p-3 md:p-5 flex flex-col justify-between min-h-[160px] md:min-h-[230px] overflow-hidden transition-all duration-500 hover:shadow-lg hover:border-foreground/30"
+                      style="transform: translateY(${idx % 2 === 0 ? '0' : '20px'})"
+                    >
+                      <span class="font-label text-foreground/40">${String(idx + 1).padStart(2, '0')}</span>
+                      
+                      <div class="flex flex-col gap-2 mt-auto transition-transform duration-300 group-hover/pillar:-translate-y-1">
+                        <span class="font-serif text-lg md:text-2xl leading-tight font-medium" style="color: ${s.accent}">${p}</span>
+                        <p class="text-[10px] md:text-[11px] text-foreground/70 leading-relaxed opacity-0 max-h-0 overflow-hidden transition-all duration-500 group-hover/pillar:opacity-100 group-hover/pillar:max-h-32">
+                          ${PILLAR_DESCRIPTIONS[s.code]?.[p] || 'Core pillar of the system.'}
+                        </p>
+                      </div>
+
+                      <span class="absolute bottom-0 left-0 h-1 w-full transition-all duration-300 group-hover/pillar:h-1.5" style="background: ${s.accent}; opacity: 0.8"></span>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="mt-8 flex items-center gap-4 font-label text-foreground/60">
+                  <span class="h-px flex-1" style="background: ${s.accent}; opacity: 0.4"></span>
+                  flow → compounding outcomes
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Stats Section
+    function renderStats() {
+      const container = document.getElementById("stats-grid");
+      container.innerHTML = stats.map(s => `
+        <div class="bg-card-custom p-6 md:p-8">
+          <div class="font-serif text-5xl md:text-7xl leading-none">${s.k}</div>
+          <div class="mt-3 font-label text-foreground/60">${s.v}</div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

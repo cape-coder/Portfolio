@@ -78,10 +78,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Harsh Mishra — Creative Strategist's Design Annual" },
-      { name: "description", content: "A curated digital publication by Harsh Mishra — marketing strategist, content systems designer, AI storytelling specialist." },
+      { title: "Harsh Mishra: Creative Strategist's Design Annual" },
+      { name: "description", content: "A curated digital publication by Harsh Mishra, marketing strategist, content systems designer, AI storytelling specialist." },
       { name: "author", content: "Harsh Mishra" },
-      { property: "og:title", content: "Harsh Mishra — Design Annual" },
+      { property: "og:title", content: "Harsh Mishra: Design Annual" },
       { property: "og:description", content: "Building systems that earn attention." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

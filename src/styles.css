@@ -80,12 +80,12 @@
   --ring: oklch(0.45 0 0);
   --rule: oklch(0.16 0 0 / 0.14);
 
-  /* Monochrome accent ramp (grayscale, no hue) */
-  --accent-orange: #4a4a4a;
-  --accent-coral: #6b6b6b;
-  --accent-purple: #2b2b2b;
-  --accent-yellow: #8a8a8a;
-  --accent-teal: #1f1f1f;
+  /* Premium Editorial Accent Colors */
+  --accent-orange: oklch(0.68 0.22 45); /* Luxury Amber Orange */
+  --accent-coral: oklch(0.62 0.19 22);  /* Editorial Terracotta Coral */
+  --accent-purple: oklch(0.48 0.17 312); /* Rich Royal Purple/Indigo */
+  --accent-yellow: oklch(0.78 0.13 85);  /* Warm Editorial Gold */
+  --accent-teal: oklch(0.48 0.12 172);   /* Deep Forest Teal */
 
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -200,4 +200,85 @@
 
 /* Inverted "feature" strips (e.g. AI Videos) should stay dark in dark mode */
 .dark .ink-flip { background: var(--card) !important; color: var(--foreground) !important; }
-.dark .ink-flip .bg-background\/\[0\.03\] { background-color: rgb(255 255 255 / 0.04); }
+.dark .ink-flip .bg-background/\[0\.03\] { background-color: rgb(255 255 255 / 0.04); }
+
+/* Sleek Webkit Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground);
+}
+
+/* Scroll-Driven Reveal Transitions */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.0s cubic-bezier(0.16, 1, 0.3, 1), transform 1.0s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Native Dialog Animation Hooks */
+@keyframes dialog-open {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes dialog-backdrop {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(12px);
+  }
+}
+
+dialog[open] {
+  animation: dialog-open 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+dialog[open]::backdrop {
+  background-color: rgba(0, 0, 0, 0.45);
+  animation: dialog-backdrop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dark dialog[open]::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Paper noise texture overlay (for high-end print design look) */
+.paper-texture {
+  position: relative;
+}
+.paper-texture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.015;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+.dark .paper-texture::after {
+  opacity: 0.025;
+}
+
